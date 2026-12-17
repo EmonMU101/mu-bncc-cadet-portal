@@ -1,0 +1,6 @@
+{
+  "name": "MU BNCC Platoon — Cadet Profile Portal",
+  "description": "Official Cadet Profile & Data Collection Portal for Metropolitan University BNCC Platoon (7 BNCC Battalion, Mainamati Regiment).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

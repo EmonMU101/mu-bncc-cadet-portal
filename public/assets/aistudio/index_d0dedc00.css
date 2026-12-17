@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Rajdhani', 'Plus Jakarta Sans', sans-serif;
+    color-scheme: light;
+  }
+
+  :root.dark,
+  :root[data-theme="dark"],
+  .dark {
+    color-scheme: dark;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dark .glass-panel {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Subtle military grid pattern */
+.bg-grid-pattern {
+  background-size: 24px 24px;
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+}
+
+.dark .bg-grid-pattern {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Urgent News Ticker animation */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.ticker-text-scroll {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: ticker-scroll 25s linear infinite;
+  will-change: transform;
+}
+
+.ticker-text-scroll:hover {
+  animation-play-state: paused;
+  cursor: default;
+}
+
+/* 3D Rotating Cylinder Carousel */
+@keyframes autoRun3d {
+  from {
+    transform: perspective(896px) rotateY(-360deg);
+  }
+  to {
+    transform: perspective(896px) rotateY(0deg);
+  }
+}
+
+@keyframes animateBrightness {
+  10% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(0.25);
+  }
+  90% {
+    filter: brightness(1);
+  }
+}
+
+.carousel-track-3d {
+  position: relative;
+  width: 240px;
+  height: 320px;
+  transform-style: preserve-3d;
+  transform: perspective(896px);
+  animation: autoRun3d 25s linear infinite;
+  will-change: transform;
+}
+
+.carousel-card-item {
+  position: absolute;
+  width: 220px;
+  height: 251px;
+  background-color: rgb(210, 210, 210);
+  border: solid 2px rgba(229, 231, 235, 0.9);
+  border-radius: 0.75rem;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  animation: animateBrightness 25s linear infinite;
+  transition-duration: 200ms;
+  will-change: transform, filter;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.dark .carousel-card-item {
+  background-color: rgb(30, 41, 59);
+  border: solid 2px rgba(255, 255, 255, 0.15);
+}
+
+/* ======================================================== */
+/* MOTION GRAPHICS & HUD TELEMETRY ANIMATIONS               */
+/* ======================================================== */
+
+@keyframes laserSweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(250%);
+    opacity: 0;
+  }
+}
+
+@keyframes hudRingPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes radarSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes digitalGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(220, 38, 38, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.7));
+  }
+}
+
+.animate-laser-sweep {
+  animation: laserSweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-radar-sweep {
+  animation: radarSweep 4s linear infinite;
+}
+
+.animate-hud-pulse {
+  animation: hudRingPulse 2s ease-in-out infinite;
+}
+
+.animate-digital-glow {
+  animation: digitalGlow 2.5s ease-in-out infinite;
+}
+
+/* ======================================================== */
+/* DRIVER.JS PRODUCT TOUR THEME OVERRIDES                   */
+/* ======================================================== */
+
+.driver-popover.mubncc-tour-popover {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  max-width: 340px;
+  font-family: var(--font-sans);
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+}
+
+.dark .driver-popover.mubncc-tour-popover {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #1e293b;
+  box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(220, 38, 38, 0.2);
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  margin-bottom: 0.35rem;
+  padding-right: 1.5rem;
+}
+
+.dark .driver-popover.mubncc-tour-popover .driver-popover-title {
+  color: #ffffff;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-description {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: #475569;
+  margin-bottom: 0;
+}
+
+.dark .driver-popover.mubncc-tour-popover .driver-popover-description {
+  color: #cbd5e1;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-footer {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dark .driver-popover.mubncc-tour-popover .driver-popover-footer {
+  border-top-color: #1e293b;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-progress-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #dc2626;
+}
+
+.dark .driver-popover.mubncc-tour-popover .driver-popover-progress-text {
+  color: #f87171;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-navigation-btns {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-next-btn,
+.driver-popover.mubncc-tour-popover .driver-popover-prev-btn,
+.driver-popover.mubncc-tour-popover .mubncc-tour-skip-btn {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  text-shadow: none;
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-next-btn {
+  background-color: #b91c1c !important;
+  color: #ffffff !important;
+  border: 1px solid #b91c1c !important;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-next-btn:hover {
+  background-color: #991b1b !important;
+  border-color: #991b1b !important;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-prev-btn {
+  background-color: #f1f5f9 !important;
+  color: #334155 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-prev-btn:hover {
+  background-color: #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.dark .driver-popover.mubncc-tour-popover .driver-popover-prev-btn {
+  background-color: #1e293b !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #334155 !important;
+}
+
+.dark .driver-popover.mubncc-tour-popover .driver-popover-prev-btn:hover {
+  background-color: #334155 !important;
+  color: #ffffff !important;
+}
+
+.driver-popover.mubncc-tour-popover .mubncc-tour-skip-btn {
+  background-color: transparent;
+  color: #64748b;
+  border: 1px solid transparent;
+  padding: 0.35rem 0.5rem;
+}
+
+.driver-popover.mubncc-tour-popover .mubncc-tour-skip-btn:hover {
+  color: #dc2626;
+  background-color: rgba(220, 38, 38, 0.06);
+}
+
+.dark .driver-popover.mubncc-tour-popover .mubncc-tour-skip-btn {
+  color: #94a3b8;
+}
+
+.dark .driver-popover.mubncc-tour-popover .mubncc-tour-skip-btn:hover {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.1);
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-close-btn {
+  color: #94a3b8;
+  transition: color 150ms ease;
+}
+
+.driver-popover.mubncc-tour-popover .driver-popover-close-btn:hover {
+  color: #dc2626;
+}
+
+/* Popover arrow matching light/dark theme */
+.driver-popover.mubncc-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #ffffff;
+}
+.driver-popover.mubncc-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #ffffff;
+}
+.driver-popover.mubncc-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #ffffff;
+}
+.driver-popover.mubncc-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #ffffff;
+}
+
+.dark .driver-popover.mubncc-tour-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #0f172a;
+}
+.dark .driver-popover.mubncc-tour-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #0f172a;
+}
+.dark .driver-popover.mubncc-tour-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #0f172a;
+}
+.dark .driver-popover.mubncc-tour-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #0f172a;
+}
