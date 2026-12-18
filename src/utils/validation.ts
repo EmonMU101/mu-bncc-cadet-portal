@@ -52,6 +52,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validateCadetForm(data: CadetFormData): ValidationErrors {
   const errors: ValidationErrors = {};
 
+  if (!data.cadetNo.trim()) {
+    errors.cadetNo = 'ক্যাডেট নাম্বার আবশ্যক (Cadet number is required)';
+  }
+  if (!data.rank.trim()) {
+    errors.rank = 'ক্যাডেটের পদবী নির্বাচন আবশ্যক (Cadet rank is required)';
+  }
   if (!data.nameBn.trim()) {
     errors.nameBn = 'বাংলায় পূর্ণ নাম আবশ্যক (Bengali full name is required)';
   }
@@ -63,12 +69,6 @@ export function validateCadetForm(data: CadetFormData): ValidationErrors {
   }
   if (!data.nicknameEn.trim()) {
     errors.nicknameEn = 'ইংরেজিতে ডাকনাম আবশ্যক (English nickname is required)';
-  }
-  if (!data.cadetNo.trim()) {
-    errors.cadetNo = 'ক্যাডেট নাম্বার আবশ্যক (Cadet number is required)';
-  }
-  if (!data.rank.trim()) {
-    errors.rank = 'ক্যাডেটের পদবী নির্বাচন আবশ্যক (Cadet rank is required)';
   }
   if (!data.email.trim()) {
     errors.email = 'ইমেইল ঠিকানা আবশ্যক (Email address is required)';
@@ -141,7 +141,7 @@ export function formatJobHistory(data: CadetFormData): string {
 
 export function buildSubmissionPayload(
   data: CadetFormData,
-  pdfBase64: string
+  docxBase64: string
 ): SubmissionPayload {
   return {
     submittedAt: new Date().toISOString(),
@@ -167,7 +167,7 @@ export function buildSubmissionPayload(
     siblings: data.siblings.trim() || 'উল্লিখিত নয়',
     jobHistory: formatJobHistory(data),
     medicalHistory: formatMedicalHistory(data),
-    pdfBase64,
+    docxBase64,
   };
 }
 

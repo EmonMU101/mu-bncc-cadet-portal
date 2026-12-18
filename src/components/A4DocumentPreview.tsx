@@ -5,8 +5,8 @@ import { BnccCrest } from './BnccCrest';
 
 interface A4DocumentPreviewProps {
   formData: CadetFormData;
-  isGeneratingPdf: boolean;
-  onDownloadPdf: () => void;
+  isGeneratingDocx: boolean;
+  onDownloadDocx: () => void;
   compactMode?: boolean;
 }
 
@@ -22,8 +22,8 @@ interface PreviewRow {
 
 export function A4DocumentPreview({
   formData,
-  isGeneratingPdf,
-  onDownloadPdf,
+  isGeneratingDocx,
+  onDownloadDocx,
   compactMode = false,
 }: A4DocumentPreviewProps) {
   const rows: PreviewRow[] = [
@@ -162,17 +162,17 @@ export function A4DocumentPreview({
 
         <button
           type="button"
-          onClick={onDownloadPdf}
-          disabled={isGeneratingPdf}
+          onClick={onDownloadDocx}
+          disabled={isGeneratingDocx}
           className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 dark:bg-red-700 dark:hover:bg-red-800"
         >
-          {isGeneratingPdf ? (
+          {isGeneratingDocx ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Download className="h-4 w-4" />
           )}
           <span className="whitespace-nowrap">
-            {isGeneratingPdf ? 'Generating PDF...' : 'Download PDF'}
+            {isGeneratingDocx ? 'Generating Word (.docx)...' : 'Download Word (.docx)'}
           </span>
         </button>
       </div>

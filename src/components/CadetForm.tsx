@@ -167,11 +167,61 @@ export function CadetForm({
         </div>
 
         <div className="space-y-5">
-          {/* Full Name (Bn + En) */}
+          {/* 1. Cadet Number (Monospace) + 2. Cadet Rank */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="flex flex-col">
+              <label htmlFor="cadetNo" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                ১. ক্যাডেট নাম্বার <span className="font-normal text-slate-500 dark:text-slate-400">(Cadet Number)</span>{' '}
+                <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="cadetNo"
+                name="cadetNo"
+                type="text"
+                required
+                value={formData.cadetNo}
+                onChange={(e) => onFieldChange('cadetNo', e.target.value)}
+                placeholder="২৫০৭১৭৬২"
+                className={`${numericInputClass} ${getFieldBorderClass('cadetNo')}`}
+                aria-invalid={Boolean(errors.cadetNo)}
+              />
+              {errors.cadetNo && (
+                <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400">{errors.cadetNo}</p>
+              )}
+            </div>
+
+            <div className="flex flex-col">
+              <label htmlFor="rank" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
+                ২. ক্যাডেটের পদবী <span className="font-normal text-slate-500 dark:text-slate-400">(Cadet Rank)</span>{' '}
+                <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="rank"
+                name="rank"
+                required
+                value={formData.rank}
+                onChange={(e) => onFieldChange('rank', e.target.value)}
+                className={`${inputBaseClass} ${getFieldBorderClass('rank')}`}
+                aria-invalid={Boolean(errors.rank)}
+              >
+                <option value="">পদবী নির্বাচন করুন (Select Cadet Rank)</option>
+                {CADET_RANK_OPTIONS.map((rankOption) => (
+                  <option key={rankOption} value={rankOption}>
+                    {rankOption}
+                  </option>
+                ))}
+              </select>
+              {errors.rank && (
+                <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400">{errors.rank}</p>
+              )}
+            </div>
+          </div>
+
+          {/* 3. Full Name (Bn + En) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col">
               <label htmlFor="nameBn" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                ১. ক্যাডেটের পূর্ণ নাম (বাংলায়){' '}
+                ৩. ক্যাডেটের পূর্ণ নাম (বাংলায়){' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <input
@@ -212,14 +262,14 @@ export function CadetForm({
             </div>
           </div>
 
-          {/* Nickname (Bn + En) */}
+          {/* 4. Nickname (Bn + En) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col">
               <label
                 htmlFor="nicknameBn"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ২. ডাকনাম (বাংলায়){' '}
+                ৪. ডাকনাম (বাংলায়){' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <input
@@ -259,56 +309,6 @@ export function CadetForm({
               />
               {errors.nicknameEn && (
                 <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400">{errors.nicknameEn}</p>
-              )}
-            </div>
-          </div>
-
-          {/* Cadet Number (Monospace) + Cadet Rank */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="flex flex-col">
-              <label htmlFor="cadetNo" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                ৩. ক্যাডেট নাম্বার <span className="font-normal text-slate-500 dark:text-slate-400">(Cadet Number)</span>{' '}
-                <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
-              </label>
-              <input
-                id="cadetNo"
-                name="cadetNo"
-                type="text"
-                required
-                value={formData.cadetNo}
-                onChange={(e) => onFieldChange('cadetNo', e.target.value)}
-                placeholder="২৫০৭১৭৬২"
-                className={`${numericInputClass} ${getFieldBorderClass('cadetNo')}`}
-                aria-invalid={Boolean(errors.cadetNo)}
-              />
-              {errors.cadetNo && (
-                <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400">{errors.cadetNo}</p>
-              )}
-            </div>
-
-            <div className="flex flex-col">
-              <label htmlFor="rank" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                ৪. ক্যাডেটের পদবী <span className="font-normal text-slate-500 dark:text-slate-400">(Cadet Rank)</span>{' '}
-                <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
-              </label>
-              <select
-                id="rank"
-                name="rank"
-                required
-                value={formData.rank}
-                onChange={(e) => onFieldChange('rank', e.target.value)}
-                className={`${inputBaseClass} ${getFieldBorderClass('rank')}`}
-                aria-invalid={Boolean(errors.rank)}
-              >
-                <option value="">পদবী নির্বাচন করুন (Select Cadet Rank)</option>
-                {CADET_RANK_OPTIONS.map((rankOption) => (
-                  <option key={rankOption} value={rankOption}>
-                    {rankOption}
-                  </option>
-                ))}
-              </select>
-              {errors.rank && (
-                <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400">{errors.rank}</p>
               )}
             </div>
           </div>
@@ -898,7 +898,7 @@ export function CadetForm({
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                JPG বা PNG ফরম্যাট · ২-পৃষ্ঠার PDF-এ সংযুক্ত হবে
+                JPG বা PNG ফরম্যাট · ২-পৃষ্ঠার Word (.docx) ফাইলে সংযুক্ত হবে
               </p>
 
               <input
@@ -986,7 +986,7 @@ export function CadetForm({
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                JPG বা PNG ফরম্যাট · PDF-এর ২য় পৃষ্ঠায় সংযুক্ত হবে
+                JPG বা PNG ফরম্যাট · Word (.docx)-এর ২য় পৃষ্ঠায় সংযুক্ত হবে
               </p>
 
               <input

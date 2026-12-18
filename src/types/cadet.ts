@@ -41,7 +41,7 @@ export interface CadetFormData {
   otherChronicDisease: string;
   noChronicDisease: boolean;
 
-  // Section 4: Photo & Document Uploads (embedded in 2-page PDF)
+  // Section 4: Photo & Document Uploads (embedded in 2-page Word .docx)
   cadetPhoto: CompressedImageAsset | null;
   nidPhoto: CompressedImageAsset | null;
 }
@@ -84,5 +84,5 @@ export interface SubmissionPayload {
   siblings: string;
   jobHistory: string;
   medicalHistory: string;
-  pdfBase64: string;
+  docxBase64: string;
 }

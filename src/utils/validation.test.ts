@@ -45,6 +45,7 @@ function makeValidForm(overrides: Partial<CadetFormData> = {}): CadetFormData {
 
 test('validateCadetForm reports all missing required dual-language fields on empty form', () => {
   const errors = validateCadetForm(INITIAL_CADET_FORM);
+  assert.equal(Object.keys(errors)[0], 'cadetNo');
   assert.ok(errors.nameBn);
   assert.ok(errors.nameEn);
   assert.ok(errors.nicknameBn);
@@ -104,14 +105,14 @@ test('formatMedicalHistory and formatJobHistory produce expected summaries', () 
   assert.equal(formatJobHistory(jobYes), 'হ্যাঁ — Resigned in 2024');
 });
 
-test('buildSubmissionPayload includes all new keys plus pdfBase64 and excludes raw image base64 keys', () => {
+test('buildSubmissionPayload includes all new keys plus docxBase64 and excludes raw image base64 keys', () => {
   const form = makeValidForm({
     annualIncome: '420000',
     siblings: '2',
     skillsBn: 'বিতর্ক ও ফুটবল',
     workplaceAddressBn: 'জিন্দাবাজার, সিলেট',
   });
-  const payload = buildSubmissionPayload(form, 'JVBERi0xLjQK');
+  const payload = buildSubmissionPayload(form, 'UEsDBBQAAAAIA');
   assert.equal(payload.cadetNo, 'BNCC-MU-24018');
   assert.equal(payload.rank, 'ক্যাডেট (Cadet)');
   assert.equal(payload.nameBn, 'মোঃ রফিকুল ইসলাম');
@@ -122,7 +123,8 @@ test('buildSubmissionPayload includes all new keys plus pdfBase64 and excludes r
   assert.equal(payload.skillsBn, 'বিতর্ক ও ফুটবল');
   assert.equal(payload.workplaceAddressBn, 'জিন্দাবাজার, সিলেট');
   assert.equal(payload.permanentAddressBn, 'গোলাপগঞ্জ, সিলেট-৩১৬০');
-  assert.equal(payload.pdfBase64, 'JVBERi0xLjQK');
+  assert.equal(payload.docxBase64, 'UEsDBBQAAAAIA');
+  assert.equal('pdfBase64' in payload, false);
   assert.equal('presentAddressEn' in payload, false);
   assert.equal('permanentAddressEn' in payload, false);
   assert.equal('skillsEn' in payload, false);

@@ -5,9 +5,9 @@ interface SubmissionSuccessProps {
   formData: CadetFormData;
   submittedAt: string;
   webhookConfigured: boolean;
-  pdfByteSize: number | null;
-  isGeneratingPdf: boolean;
-  onDownloadPdf: () => void;
+  docxByteSize: number | null;
+  isGeneratingDocx: boolean;
+  onDownloadDocx: () => void;
   onResetForm: () => void;
 }
 
@@ -15,12 +15,12 @@ export function SubmissionSuccess({
   formData,
   submittedAt,
   webhookConfigured,
-  pdfByteSize,
-  isGeneratingPdf,
-  onDownloadPdf,
+  docxByteSize,
+  isGeneratingDocx,
+  onDownloadDocx,
   onResetForm,
 }: SubmissionSuccessProps) {
-  const pdfSizeKb = pdfByteSize ? Math.max(1, Math.round((pdfByteSize * 0.75) / 1024)) : null;
+  const docxSizeKb = docxByteSize ? Math.max(1, Math.round(docxByteSize / 1024)) : null;
 
   return (
     <div
@@ -39,8 +39,8 @@ export function SubmissionSuccess({
       </h2>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
         {webhookConfigured
-          ? 'আপনার তথ্য ও ২-পৃষ্ঠার অফিশিয়াল PDF (ছবি ও ডকুমেন্টসহ) Platoon Drive ও Google Sheet-এ পাঠানো হয়েছে।'
-          : 'ফর্মের তথ্য সফলভাবে যাচাই ও ২-পৃষ্ঠার অফিশিয়াল PDF প্রস্তুত করা হয়েছে। নিচের বাটন থেকে PDF ডাউনলোড করে রাখুন।'}
+          ? 'আপনার তথ্য ও ২-পৃষ্ঠার এডিটেবল Word (.docx) ফাইল (ছবি ও ডকুমেন্টসহ) Platoon Drive ও Google Sheet-এ পাঠানো হয়েছে।'
+          : 'ফর্মের তথ্য সফলভাবে যাচাই ও ২-পৃষ্ঠার এডিটেবল Word (.docx) ফাইল প্রস্তুত করা হয়েছে। নিচের বাটন থেকে Word (.docx) ডাউনলোড করে রাখুন।'}
       </p>
 
       <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-sm dark:border-slate-800 dark:bg-slate-950/60">
@@ -73,9 +73,9 @@ export function SubmissionSuccess({
             <dd className="font-numeric text-xs text-slate-700 dark:text-slate-200">
               {submittedAt}
             </dd>
-            {pdfSizeKb !== null && (
+            {docxSizeKb !== null && (
               <dd className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
-                2-Page PDF Attached (~{pdfSizeKb} KB)
+                2-Page Word (.docx) Attached (~{docxSizeKb} KB)
               </dd>
             )}
           </div>
@@ -85,16 +85,16 @@ export function SubmissionSuccess({
       <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
         <button
           type="button"
-          onClick={onDownloadPdf}
-          disabled={isGeneratingPdf}
+          onClick={onDownloadDocx}
+          disabled={isGeneratingDocx}
           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-red-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {isGeneratingPdf ? (
+          {isGeneratingDocx ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
             <Download className="h-4 w-4" />
           )}
-          <span>{isGeneratingPdf ? 'Generating PDF...' : 'Download PDF'}</span>
+          <span>{isGeneratingDocx ? 'Generating Word (.docx)...' : 'Download Word (.docx)'}</span>
         </button>
         <button
           type="button"

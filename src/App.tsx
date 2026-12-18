@@ -18,7 +18,7 @@ import { CadetForm } from './components/CadetForm';
 import { SubmissionSuccess } from './components/SubmissionSuccess';
 import { useTheme } from './context/ThemeContext';
 import type { CadetFormData, ExtractedDocumentData, ValidationErrors } from './types/cadet';
-import { generateCadetA4Pdf } from './utils/pdfGenerator';
+import { generateCadetDocx } from './utils/docxGenerator';
 import {
   INITIAL_CADET_FORM,
   buildSubmissionPayload,
@@ -68,11 +68,11 @@ export default function App() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStageLabel, setSubmitStageLabel] = useState<string | null>(null);
-  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [isGeneratingDocx, setIsGeneratingDocx] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [pdfError, setPdfError] = useState<string | null>(null);
+  const [docxError, setDocxError] = useState<string | null>(null);
   const [submittedAt, setSubmittedAt] = useState<string | null>(null);
-  const [pdfByteSize, setPdfByteSize] = useState<number | null>(null);
+  const [docxByteSize, setDocxByteSize] = useState<number | null>(null);
 
   useEffect(() => {
     try {
@@ -168,27 +168,27 @@ export default function App() {
     });
   };
 
-  const handleDownloadPdf = async () => {
-    setPdfError(null);
-    setIsGeneratingPdf(true);
+  const handleDownloadDocx = async () => {
+    setDocxError(null);
+    setIsGeneratingDocx(true);
     try {
-      const result = await generateCadetA4Pdf(formData.cadetNo);
+      const result = await generateCadetDocx(formData);
       result.download();
     } catch (err) {
-      setPdfError(
+      setDocxError(
         err instanceof Error
-          ? `PDF তৈরিতে সমস্যা হয়েছে: ${err.message}`
-          : 'PDF তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।'
+          ? `Word (.docx) তৈরিতে সমস্যা হয়েছে: ${err.message}`
+          : 'Word (.docx) তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।'
       );
     } finally {
-      setIsGeneratingPdf(false);
+      setIsGeneratingDocx(false);
     }
   };
 
   const handleProceedToPreview = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
-    setPdfError(null);
+    setDocxError(null);
 
     const validationErrors = validateCadetForm(formData);
     setErrors(validationErrors);
@@ -217,7 +217,7 @@ export default function App() {
 
   const handleConfirmSubmit = async () => {
     setSubmitError(null);
-    setPdfError(null);
+    setDocxError(null);
 
     const validationErrors = validateCadetForm(formData);
     if (Object.keys(validationErrors).length > 0) {
@@ -229,10 +229,10 @@ export default function App() {
     const activeWebhook = webhookUrl.trim() || APPS_SCRIPT_WEBHOOK_URL.trim();
 
     setIsSubmitting(true);
-    setSubmitStageLabel('২-পৃষ্ঠার PDF তৈরি হচ্ছে (Generating 2-page PDF)...');
+    setSubmitStageLabel('২-পৃষ্ঠার Word (.docx) ফাইল তৈরি হচ্ছে...');
     try {
-      const pdfResult = await generateCadetA4Pdf(formData.cadetNo);
-      const payload = buildSubmissionPayload(formData, pdfResult.pdfBase64);
+      const docxResult = await generateCadetDocx(formData);
+      const payload = buildSubmissionPayload(formData, docxResult.docxBase64);
 
       if (activeWebhook) {
         setSubmitStageLabel('সার্ভারে তথ্য পাঠানো হচ্ছে (Sending to Platoon Drive)...');
@@ -250,7 +250,7 @@ export default function App() {
         dateStyle: 'medium',
         timeStyle: 'short',
       });
-      setPdfByteSize(pdfResult.byteSize);
+      setDocxByteSize(docxResult.byteSize);
       setSubmittedAt(formattedTime);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     } catch (err) {
@@ -269,9 +269,9 @@ export default function App() {
     setFormData(INITIAL_CADET_FORM);
     setErrors({});
     setSubmitError(null);
-    setPdfError(null);
+    setDocxError(null);
     setSubmittedAt(null);
-    setPdfByteSize(null);
+    setDocxByteSize(null);
     setViewMode('form');
   };
 
@@ -335,17 +335,17 @@ export default function App() {
           <div className="shrink-0">
             <button
               type="button"
-              onClick={() => void handleDownloadPdf()}
-              disabled={isGeneratingPdf}
+              onClick={() => void handleDownloadDocx()}
+              disabled={isGeneratingDocx}
               className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-red-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all duration-150 hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
             >
-              {isGeneratingPdf ? (
+              {isGeneratingDocx ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
                 <Download className="h-4 w-4" />
               )}
               <span className="whitespace-nowrap shrink-0">
-                {isGeneratingPdf ? 'Generating...' : 'Download PDF'}
+                {isGeneratingDocx ? 'Generating...' : 'Download Word (.docx)'}
               </span>
             </button>
           </div>
@@ -493,12 +493,12 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="mx-auto max-w-[1440px] px-4 py-7 sm:px-6 lg:px-8">
-        {pdfError && (
+        {docxError && (
           <div
             role="alert"
             className="no-print mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300"
           >
-            {pdfError}
+            {docxError}
           </div>
         )}
 
@@ -508,17 +508,17 @@ export default function App() {
               formData={formData}
               submittedAt={submittedAt}
               webhookConfigured={activeWebhookConfigured}
-              pdfByteSize={pdfByteSize}
-              isGeneratingPdf={isGeneratingPdf}
-              onDownloadPdf={() => void handleDownloadPdf()}
+              docxByteSize={docxByteSize}
+              isGeneratingDocx={isGeneratingDocx}
+              onDownloadDocx={() => void handleDownloadDocx()}
               onResetForm={handleResetForm}
             />
-            {/* Keep printable A4 document mounted for PDF download after submission */}
+            {/* Keep A4 document preview mounted for post-submission review or download */}
             <div className="a4-preview-full">
               <A4DocumentPreview
                 formData={formData}
-                isGeneratingPdf={isGeneratingPdf}
-                onDownloadPdf={() => void handleDownloadPdf()}
+                isGeneratingDocx={isGeneratingDocx}
+                onDownloadDocx={() => void handleDownloadDocx()}
               />
             </div>
           </div>
@@ -559,8 +559,8 @@ export default function App() {
 
               <A4DocumentPreview
                 formData={formData}
-                isGeneratingPdf={isGeneratingPdf}
-                onDownloadPdf={() => void handleDownloadPdf()}
+                isGeneratingDocx={isGeneratingDocx}
+                onDownloadDocx={() => void handleDownloadDocx()}
               />
 
               {viewMode === 'preview' && (
