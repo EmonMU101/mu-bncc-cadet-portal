@@ -299,7 +299,7 @@ export function CadetForm({
               required
               value={formData.cadetMobile}
               onChange={(e) => onFieldChange('cadetMobile', e.target.value)}
-              placeholder="০১৭০০০০০০০০ / 01700000000"
+              placeholder="০১৮২৬০৯XXX"
               className={`${numericInputClass} ${getFieldBorderClass('cadetMobile')}`}
               aria-invalid={Boolean(errors.cadetMobile)}
             />
@@ -570,7 +570,7 @@ export function CadetForm({
                 required
                 value={formData.parentsPhone}
                 onChange={(e) => onFieldChange('parentsPhone', e.target.value)}
-                placeholder="০১৮২৬০৯০৯২৮"
+                placeholder="০১৮২৬০৯০XXX"
                 className={`${numericInputClass} ${getFieldBorderClass('parentsPhone')}`}
                 aria-invalid={Boolean(errors.parentsPhone)}
               />
