@@ -19,8 +19,6 @@ export const CHRONIC_DISEASE_OPTIONS = [
 export const INITIAL_CADET_FORM: CadetFormData = {
   nameBn: '',
   nameEn: '',
-  nicknameBn: '',
-  nicknameEn: '',
   cadetNo: '',
   rank: '',
   email: '',
@@ -63,12 +61,6 @@ export function validateCadetForm(data: CadetFormData): ValidationErrors {
   }
   if (!data.nameEn.trim()) {
     errors.nameEn = 'ইংরেজিতে পূর্ণ নাম আবশ্যক (English full name is required)';
-  }
-  if (!data.nicknameBn.trim()) {
-    errors.nicknameBn = 'বাংলায় ডাকনাম আবশ্যক (Bengali nickname is required)';
-  }
-  if (!data.nicknameEn.trim()) {
-    errors.nicknameEn = 'ইংরেজিতে ডাকনাম আবশ্যক (English nickname is required)';
   }
   if (!data.email.trim()) {
     errors.email = 'ইমেইল ঠিকানা আবশ্যক (Email address is required)';
@@ -147,8 +139,6 @@ export function buildSubmissionPayload(
     submittedAt: new Date().toISOString(),
     cadetNo: data.cadetNo.trim(),
     rank: data.rank.trim(),
-    nicknameBn: data.nicknameBn.trim(),
-    nicknameEn: data.nicknameEn.trim(),
     nameBn: data.nameBn.trim(),
     nameEn: data.nameEn.trim(),
     fatherNameBn: data.fatherNameBn.trim(),
@@ -175,8 +165,6 @@ export function calculateFormCompletion(data: CadetFormData): { completed: numbe
   const checks = [
     Boolean(data.nameBn.trim()),
     Boolean(data.nameEn.trim()),
-    Boolean(data.nicknameBn.trim()),
-    Boolean(data.nicknameEn.trim()),
     Boolean(data.cadetNo.trim()),
     Boolean(data.rank.trim()),
     Boolean(data.email.trim() && EMAIL_PATTERN.test(data.email.trim())),

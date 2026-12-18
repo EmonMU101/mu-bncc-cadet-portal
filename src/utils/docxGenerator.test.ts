@@ -6,6 +6,7 @@ import {
   A4_PAGE_WIDTH_TWIPS,
   base64ToUint8Array,
   buildDocxFilename,
+  deriveShortName,
   generateCadetDocx,
   getDocxImageType,
   scaleImageDimensions,
@@ -80,8 +81,6 @@ function makeSampleForm(): CadetFormData {
     rank: 'ক্যাডেট কর্পোরাল (Cadet Corporal)',
     nameBn: 'মোঃ রফিকুল ইসলাম',
     nameEn: 'MD. RAFIQUL ISLAM',
-    nicknameBn: 'রফিক',
-    nicknameEn: 'RAFIQ',
     email: 'rafiq@example.com',
     presentAddressBn: 'জিন্দাবাজার, সিলেট-৩১০০',
     permanentAddressBn: 'গোলাপগঞ্জ, সিলেট-৩১৬০',
@@ -103,8 +102,15 @@ function makeSampleForm(): CadetFormData {
   };
 }
 
-test('buildDocxFilename formats cadet number and nickname and strips invalid chars', () => {
-  assert.equal(buildDocxFilename('BNCC-MU-24018', 'RAFIQ'), 'BNCC-MU-24018 - RAFIQ.docx');
+test('deriveShortName extracts last word of nameEn or falls back to nameBn', () => {
+  assert.equal(deriveShortName('RAHAD AHMED EMON', 'রাহাদ আহমেদ ইমন'), 'EMON');
+  assert.equal(deriveShortName('  EMON  ', ''), 'EMON');
+  assert.equal(deriveShortName('', 'মোঃ রফিকুল ইসলাম'), 'ইসলাম');
+  assert.equal(deriveShortName('   ', '   '), 'Profile');
+});
+
+test('buildDocxFilename formats cadet number and derived short name and strips invalid chars', () => {
+  assert.equal(buildDocxFilename('BNCC-MU-24018', 'ISLAM'), 'BNCC-MU-24018 - ISLAM.docx');
   assert.equal(buildDocxFilename('', ''), 'Cadet - Profile.docx');
   assert.equal(buildDocxFilename('MU/24:01', 'Rafiq*'), 'MU-24-01 - Rafiq-.docx');
 });
@@ -135,7 +141,7 @@ test('generateCadetDocx builds valid A4 2-page .docx archive with Bengali/Englis
   const form = makeSampleForm();
   const result = await generateCadetDocx(form);
 
-  assert.equal(result.filename, 'BNCC-MU-24018 - RAFIQ.docx');
+  assert.equal(result.filename, 'BNCC-MU-24018 - ISLAM.docx');
   assert.ok(result.byteSize > 1000);
   assert.ok(result.docxBase64.startsWith('UEsDB'), 'Expected PK zip base64 header');
 
@@ -147,12 +153,14 @@ test('generateCadetDocx builds valid A4 2-page .docx archive with Bengali/Englis
   assert.ok(documentXml.includes(`w:w="${A4_PAGE_WIDTH_TWIPS}"`));
   assert.ok(documentXml.includes(`w:h="${A4_PAGE_HEIGHT_TWIPS}"`));
 
-  // Verify Page 1 institutional header, Bengali & English particulars, and Page 2 break
+  // Verify Page 1 institutional header, Bengali & English particulars, no Nickname row, and Page 2 break
   assert.ok(documentXml.includes('Metropolitan University BNCC Platoon'));
   assert.ok(documentXml.includes('BNCC-MU-24018'));
   assert.ok(documentXml.includes('মোঃ রফিকুল ইসলাম'));
   assert.ok(documentXml.includes('MD. RAFIQUL ISLAM'));
   assert.ok(documentXml.includes('গোলাপগঞ্জ, সিলেট-৩১৬০'));
+  assert.equal(documentXml.includes('ডাকনাম'), false);
+  assert.equal(documentXml.includes('Nickname'), false);
   assert.ok(documentXml.includes('w:type="page"'));
   assert.ok(documentXml.includes('সংযুক্ত ডকুমেন্ট (Attached Documents)'));
 

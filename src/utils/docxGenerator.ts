@@ -108,10 +108,17 @@ function sanitizeFilenamePart(value: string, fallback: string): string {
   return cleaned || fallback;
 }
 
-export function buildDocxFilename(cadetNo: string, nickname: string): string {
+export function deriveShortName(nameEn: string, nameBn: string): string {
+  const preferred = nameEn.trim() || nameBn.trim();
+  if (!preferred) return 'Profile';
+  const words = preferred.split(/\s+/).filter(Boolean);
+  return words[words.length - 1] || 'Profile';
+}
+
+export function buildDocxFilename(cadetNo: string, shortName: string): string {
   const safeCadetNo = sanitizeFilenamePart(cadetNo, 'Cadet');
-  const safeNickname = sanitizeFilenamePart(nickname, 'Profile');
-  return `${safeCadetNo} - ${safeNickname}.docx`;
+  const safeShortName = sanitizeFilenamePart(shortName, 'Profile');
+  return `${safeCadetNo} - ${safeShortName}.docx`;
 }
 
 function buildTextRun(
@@ -179,93 +186,86 @@ function buildCadetRows(formData: CadetFormData): DocxFieldRow[] {
     },
     {
       num: '০৪',
-      labelBn: 'ডাকনাম',
-      labelEn: 'Nickname',
-      valueBn: formData.nicknameBn.trim() || '—',
-      valueEn: formData.nicknameEn.trim() || '—',
-    },
-    {
-      num: '০৫',
       labelBn: 'ইমেইল',
       labelEn: 'Email / Gmail',
       singleValue: formData.email.trim() || '—',
     },
     {
-      num: '০৬',
+      num: '০৫',
       labelBn: 'বর্তমান ঠিকানা',
       labelEn: 'Present Address',
       singleValue: formData.presentAddressBn.trim() || '—',
     },
     {
-      num: '০৭',
+      num: '০৬',
       labelBn: 'স্থায়ী ঠিকানা',
       labelEn: 'Permanent Address',
       singleValue: formData.permanentAddressBn.trim() || '—',
     },
     {
-      num: '০৮',
+      num: '০৭',
       labelBn: 'এসএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'SSC Registration No.',
       singleValue: formData.sscReg.trim() || '—',
     },
     {
-      num: '০৯',
+      num: '০৮',
       labelBn: 'এইচএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'HSC Registration No.',
       singleValue: formData.hscReg.trim() || '—',
     },
     {
-      num: '১০',
+      num: '০৯',
       labelBn: 'পিতার নাম',
       labelEn: "Father's Name",
       valueBn: formData.fatherNameBn.trim() || '—',
       valueEn: formData.fatherNameEn.trim() || '—',
     },
     {
-      num: '১১',
+      num: '১০',
       labelBn: 'মাতার নাম',
       labelEn: "Mother's Name",
       valueBn: formData.motherNameBn.trim() || '—',
       valueEn: formData.motherNameEn.trim() || '—',
     },
     {
-      num: '১২',
+      num: '১১',
       labelBn: 'পিতামাতার মোবাইল নাম্বার',
       labelEn: "Parents' Mobile",
       singleValue: formData.parentsPhone.trim() || '—',
     },
     {
-      num: '১৩',
+      num: '১২',
       labelBn: 'পিতামাতার বার্ষিক আয়',
       labelEn: 'Estimated Annual Income',
       singleValue: formData.annualIncome.trim() || '—',
     },
     {
-      num: '১৪',
+      num: '১৩',
       labelBn: 'পিতামাতার কর্মস্থলের ঠিকানা',
       labelEn: "Parents' Workplace Address",
       singleValue: formData.workplaceAddressBn.trim() || '—',
     },
     {
-      num: '১৫',
+      num: '১৪',
       labelBn: 'ভাই ও বোনের সংখ্যা',
       labelEn: 'Brothers & Sisters',
       singleValue: formData.siblings.trim() || '—',
     },
     {
-      num: '১৬',
+      num: '১৫',
       labelBn: 'বিশেষ দক্ষতা বা অর্জন',
       labelEn: 'Special Skills / Achievements',
       singleValue: formData.skillsBn.trim() || '—',
     },
     {
-      num: '১৭',
+      num: '১৬',
       labelBn: 'চাকরি হতে বহিষ্কৃত/পদত্যাগ',
       labelEn: 'Dismissed / Resigned History',
       singleValue: formatJobHistory(formData),
     },
     {
-      num: '১৮',
+      num: '১৭',
       labelBn: 'দীর্ঘস্থায়ী রোগের তথ্য',
       labelEn: 'Chronic Diseases / Medical',
       singleValue: formatMedicalHistory(formData),
@@ -667,8 +667,8 @@ export async function generateCadetDocx(
   const doc = buildCadetDocument(formData);
   const docxBase64 = await Packer.toBase64String(doc);
   const docxBytes = base64ToUint8Array(docxBase64);
-  const nickname = formData.nicknameEn.trim() || formData.nicknameBn.trim() || 'Profile';
-  const filename = buildDocxFilename(formData.cadetNo, nickname);
+  const shortName = deriveShortName(formData.nameEn, formData.nameBn);
+  const filename = buildDocxFilename(formData.cadetNo, shortName);
 
   return {
     docxBase64,

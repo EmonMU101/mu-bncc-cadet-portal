@@ -23,8 +23,6 @@ function makeValidForm(overrides: Partial<CadetFormData> = {}): CadetFormData {
     ...INITIAL_CADET_FORM,
     nameBn: 'মোঃ রফিকুল ইসলাম',
     nameEn: 'Md. Rafiqul Islam',
-    nicknameBn: 'রফিক',
-    nicknameEn: 'Rafiq',
     cadetNo: 'BNCC-MU-24018',
     rank: 'ক্যাডেট (Cadet)',
     email: 'rafiqul@example.com',
@@ -48,8 +46,6 @@ test('validateCadetForm reports all missing required dual-language fields on emp
   assert.equal(Object.keys(errors)[0], 'cadetNo');
   assert.ok(errors.nameBn);
   assert.ok(errors.nameEn);
-  assert.ok(errors.nicknameBn);
-  assert.ok(errors.nicknameEn);
   assert.ok(errors.cadetNo);
   assert.ok(errors.rank);
   assert.ok(errors.email);
@@ -117,14 +113,14 @@ test('buildSubmissionPayload includes all new keys plus docxBase64 and excludes 
   assert.equal(payload.rank, 'ক্যাডেট (Cadet)');
   assert.equal(payload.nameBn, 'মোঃ রফিকুল ইসলাম');
   assert.equal(payload.nameEn, 'Md. Rafiqul Islam');
-  assert.equal(payload.nicknameBn, 'রফিক');
-  assert.equal(payload.nicknameEn, 'Rafiq');
   assert.equal(payload.parentsPhone, '01711000000');
   assert.equal(payload.skillsBn, 'বিতর্ক ও ফুটবল');
   assert.equal(payload.workplaceAddressBn, 'জিন্দাবাজার, সিলেট');
   assert.equal(payload.permanentAddressBn, 'গোলাপগঞ্জ, সিলেট-৩১৬০');
   assert.equal(payload.docxBase64, 'UEsDBBQAAAAIA');
   assert.equal('pdfBase64' in payload, false);
+  assert.equal('nicknameBn' in payload, false);
+  assert.equal('nicknameEn' in payload, false);
   assert.equal('presentAddressEn' in payload, false);
   assert.equal('permanentAddressEn' in payload, false);
   assert.equal('skillsEn' in payload, false);
@@ -133,7 +129,7 @@ test('buildSubmissionPayload includes all new keys plus docxBase64 and excludes 
   assert.equal('nidPhotoBase64' in payload, false);
 });
 
-test('calculateFormCompletion tracks all 18 required fields accurately', () => {
-  assert.deepEqual(calculateFormCompletion(INITIAL_CADET_FORM), { completed: 0, total: 18 });
-  assert.deepEqual(calculateFormCompletion(makeValidForm()), { completed: 18, total: 18 });
+test('calculateFormCompletion tracks all 16 required fields accurately', () => {
+  assert.deepEqual(calculateFormCompletion(INITIAL_CADET_FORM), { completed: 0, total: 16 });
+  assert.deepEqual(calculateFormCompletion(makeValidForm()), { completed: 16, total: 16 });
 });

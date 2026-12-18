@@ -12,8 +12,6 @@ export interface CadetFormData {
   // Section 1: Personal & Cadet Info (Dual-language Bn + En)
   nameBn: string;
   nameEn: string;
-  nicknameBn: string;
-  nicknameEn: string;
   cadetNo: string;
   rank: string;
   email: string;
@@ -64,8 +62,6 @@ export interface SubmissionPayload {
   submittedAt: string;
   cadetNo: string;
   rank: string;
-  nicknameBn: string;
-  nicknameEn: string;
   nameBn: string;
   nameEn: string;
   fatherNameBn: string;

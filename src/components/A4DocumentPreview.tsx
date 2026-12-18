@@ -36,111 +36,104 @@ export function A4DocumentPreview({
     },
     {
       num: '০২',
-      labelBn: 'ডাকনাম',
-      labelEn: 'Nickname',
-      valueBn: formData.nicknameBn.trim() || '—',
-      valueEn: formData.nicknameEn.trim() || '—',
-    },
-    {
-      num: '০৩',
       labelBn: 'ক্যাডেট নাম্বার',
       labelEn: 'Cadet Number',
       singleValue: formData.cadetNo.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '০৪',
+      num: '০৩',
       labelBn: 'ক্যাডেটের পদবী',
       labelEn: 'Cadet Rank',
       singleValue: formData.rank.trim() || '—',
     },
     {
-      num: '০৫',
+      num: '০৪',
       labelBn: 'ইমেইল',
       labelEn: 'Email / Gmail',
       singleValue: formData.email.trim() || '—',
     },
     {
-      num: '০৬',
+      num: '০৫',
       labelBn: 'বর্তমান ঠিকানা',
       labelEn: 'Present Address',
       singleValue: formData.presentAddressBn.trim() || '—',
     },
     {
-      num: '০৭',
+      num: '০৬',
       labelBn: 'স্থায়ী ঠিকানা',
       labelEn: 'Permanent Address',
       singleValue: formData.permanentAddressBn.trim() || '—',
     },
     {
-      num: '০৮',
+      num: '০৭',
       labelBn: 'এসএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'SSC Registration No.',
       singleValue: formData.sscReg.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '০৯',
+      num: '০৮',
       labelBn: 'এইচএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'HSC Registration No.',
       singleValue: formData.hscReg.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১০',
+      num: '০৯',
       labelBn: 'পিতার নাম',
       labelEn: "Father's Name",
       valueBn: formData.fatherNameBn.trim() || '—',
       valueEn: formData.fatherNameEn.trim() || '—',
     },
     {
-      num: '১১',
+      num: '১০',
       labelBn: 'মাতার নাম',
       labelEn: "Mother's Name",
       valueBn: formData.motherNameBn.trim() || '—',
       valueEn: formData.motherNameEn.trim() || '—',
     },
     {
-      num: '১২',
+      num: '১১',
       labelBn: 'পিতামাতার মোবাইল নাম্বার',
       labelEn: "Parents' Mobile",
       singleValue: formData.parentsPhone.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১৩',
+      num: '১২',
       labelBn: 'পিতামাতার বার্ষিক আয়',
       labelEn: 'Estimated Annual Income',
       singleValue: formData.annualIncome.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১৪',
+      num: '১৩',
       labelBn: 'পিতামাতার কর্মস্থলের ঠিকানা',
       labelEn: "Parents' Workplace Address",
       singleValue: formData.workplaceAddressBn.trim() || '—',
     },
     {
-      num: '১৫',
+      num: '১৪',
       labelBn: 'ভাই ও বোনের সংখ্যা',
       labelEn: 'Brothers & Sisters',
       singleValue: formData.siblings.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১৬',
+      num: '১৫',
       labelBn: 'বিশেষ দক্ষতা বা অর্জন',
       labelEn: 'Special Skills / Achievements',
       singleValue: formData.skillsBn.trim() || '—',
     },
     {
-      num: '১৭',
+      num: '১৬',
       labelBn: 'চাকরি হতে বহিষ্কৃত/পদত্যাগ',
       labelEn: 'Dismissed / Resigned History',
       singleValue: formatJobHistory(formData),
     },
     {
-      num: '১৮',
+      num: '১৭',
       labelBn: 'দীর্ঘস্থায়ী রোগের তথ্য',
       labelEn: 'Chronic Diseases / Medical',
       singleValue: formatMedicalHistory(formData),
@@ -243,7 +236,7 @@ export function A4DocumentPreview({
                 </div>
               </div>
 
-              {/* Formal 18-Row Bilingual Data Table */}
+              {/* Formal 17-Row Bilingual Data Table */}
               <div className="mt-3.5">
                 <table className="w-full border-collapse border border-[#CBD5E1] text-left text-[11px]">
                   <thead>
