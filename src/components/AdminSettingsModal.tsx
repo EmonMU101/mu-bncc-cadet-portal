@@ -111,7 +111,7 @@ export function AdminSettingsModal({
               POST Payload Keys Sent to Apps Script:
             </p>
             <p className="mt-1 font-mono text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
-              submittedAt, cadetNo, rank, nameBn, nameEn, fatherNameBn, fatherNameEn, motherNameBn, motherNameEn, parentsPhone, sscReg, hscReg, email, presentAddressBn, permanentAddressBn, skillsBn, annualIncome, workplaceAddressBn, siblings, jobHistory, medicalHistory, docxBase64
+              submittedAt, cadetNo, rank, nameBn, nameEn, fatherNameBn, fatherNameEn, motherNameBn, motherNameEn, parentsPhone, sscReg, hscReg, email, cadetMobile, presentAddressBn, permanentAddressBn, skillsBn, annualIncome, workplaceAddressBn, siblings, jobHistory, medicalHistory, docxBase64
             </p>
           </div>
 

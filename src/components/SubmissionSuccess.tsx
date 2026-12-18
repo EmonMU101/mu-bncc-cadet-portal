@@ -1,5 +1,6 @@
 import { CheckCircle2, Download, FilePlus2, Loader2 } from 'lucide-react';
 import type { CadetFormData } from '../types/cadet';
+import { toEnglishDigits } from '../utils/validation';
 
 interface SubmissionSuccessProps {
   formData: CadetFormData;
@@ -57,7 +58,7 @@ export function SubmissionSuccess({
               ক্যাডেট নাম্বার (Cadet Number)
             </dt>
             <dd className="font-numeric text-[15px] text-slate-900 dark:text-white">
-              {formData.cadetNo}
+              {toEnglishDigits(formData.cadetNo.trim())}
             </dd>
           </div>
           <div>

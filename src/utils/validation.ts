@@ -8,6 +8,58 @@ export const CADET_RANK_OPTIONS = [
   'ক্যাডেট আন্ডার অফিসার (Cadet Under Officer - CUO)',
 ] as const;
 
+const BANGLA_DIGIT_MAP: Record<string, string> = {
+  '0': '০',
+  '1': '১',
+  '2': '২',
+  '3': '৩',
+  '4': '৪',
+  '5': '৫',
+  '6': '৬',
+  '7': '৭',
+  '8': '৮',
+  '9': '৯',
+};
+
+const ENGLISH_DIGIT_MAP: Record<string, string> = {
+  '০': '0',
+  '১': '1',
+  '২': '2',
+  '৩': '3',
+  '৪': '4',
+  '৫': '5',
+  '৬': '6',
+  '৭': '7',
+  '৮': '8',
+  '৯': '9',
+};
+
+export function toBanglaDigits(input: string): string {
+  return input.replace(/[0-9]/g, (digit) => BANGLA_DIGIT_MAP[digit] ?? digit);
+}
+
+export function toEnglishDigits(input: string): string {
+  return input.replace(/[০-৯]/g, (digit) => ENGLISH_DIGIT_MAP[digit] ?? digit);
+}
+
+export function splitCadetRank(rank: string): { rankBn: string; rankEn: string } {
+  const trimmed = rank.trim();
+  if (!trimmed) {
+    return { rankBn: '', rankEn: '' };
+  }
+  const match = trimmed.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+  if (match) {
+    return {
+      rankBn: match[1].trim(),
+      rankEn: match[2].trim(),
+    };
+  }
+  return {
+    rankBn: trimmed,
+    rankEn: '',
+  };
+}
+
 export const CHRONIC_DISEASE_OPTIONS = [
   { id: 'asthma', labelBn: 'হাঁপানি', labelEn: 'Asthma' },
   { id: 'diabetes', labelBn: 'ডায়াবেটিস', labelEn: 'Diabetes' },
@@ -22,6 +74,7 @@ export const INITIAL_CADET_FORM: CadetFormData = {
   cadetNo: '',
   rank: '',
   email: '',
+  cadetMobile: '',
   presentAddressBn: '',
   sameAsPresentAddress: false,
   permanentAddressBn: '',
@@ -66,6 +119,9 @@ export function validateCadetForm(data: CadetFormData): ValidationErrors {
     errors.email = 'ইমেইল ঠিকানা আবশ্যক (Email address is required)';
   } else if (!EMAIL_PATTERN.test(data.email.trim())) {
     errors.email = 'সঠিক ইমেইল ঠিকানা দিন (Please enter a valid email address)';
+  }
+  if (!data.cadetMobile.trim()) {
+    errors.cadetMobile = 'ক্যাডেটের মোবাইল নম্বর আবশ্যক (Cadet mobile number is required)';
   }
   if (!data.presentAddressBn.trim()) {
     errors.presentAddressBn = 'বর্তমান ঠিকানা আবশ্যক (Present address is required)';
@@ -137,7 +193,7 @@ export function buildSubmissionPayload(
 ): SubmissionPayload {
   return {
     submittedAt: new Date().toISOString(),
-    cadetNo: data.cadetNo.trim(),
+    cadetNo: toEnglishDigits(data.cadetNo.trim()),
     rank: data.rank.trim(),
     nameBn: data.nameBn.trim(),
     nameEn: data.nameEn.trim(),
@@ -149,6 +205,7 @@ export function buildSubmissionPayload(
     sscReg: data.sscReg.trim(),
     hscReg: data.hscReg.trim(),
     email: data.email.trim(),
+    cadetMobile: data.cadetMobile.trim(),
     presentAddressBn: data.presentAddressBn.trim(),
     permanentAddressBn: data.permanentAddressBn.trim(),
     skillsBn: data.skillsBn.trim() || 'উল্লিখিত নয়',
@@ -168,6 +225,7 @@ export function calculateFormCompletion(data: CadetFormData): { completed: numbe
     Boolean(data.cadetNo.trim()),
     Boolean(data.rank.trim()),
     Boolean(data.email.trim() && EMAIL_PATTERN.test(data.email.trim())),
+    Boolean(data.cadetMobile.trim()),
     Boolean(data.presentAddressBn.trim()),
     Boolean(data.permanentAddressBn.trim()),
     Boolean(data.sscReg.trim()),

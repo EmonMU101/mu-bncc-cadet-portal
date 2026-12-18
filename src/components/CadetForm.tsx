@@ -284,13 +284,37 @@ export function CadetForm({
             )}
           </div>
 
-          {/* 5. Present Address (Single full-width field) */}
+          {/* 5. Cadet Mobile Number */}
+          <div>
+            <label htmlFor="cadetMobile" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
+              ৫. ক্যাডেটের মোবাইল নম্বর{' '}
+              <span className="font-normal text-slate-500 dark:text-slate-400">(Mobile Number)</span>{' '}
+              <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+            </label>
+            <input
+              id="cadetMobile"
+              name="cadetMobile"
+              type="tel"
+              inputMode="tel"
+              required
+              value={formData.cadetMobile}
+              onChange={(e) => onFieldChange('cadetMobile', e.target.value)}
+              placeholder="০১৭০০০০০০০০ / 01700000000"
+              className={`${numericInputClass} ${getFieldBorderClass('cadetMobile')}`}
+              aria-invalid={Boolean(errors.cadetMobile)}
+            />
+            {errors.cadetMobile && (
+              <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400">{errors.cadetMobile}</p>
+            )}
+          </div>
+
+          {/* 6. Present Address (Single full-width field) */}
           <div>
             <label
               htmlFor="presentAddressBn"
               className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ৫. বর্তমান ঠিকানা{' '}
+              ৬. বর্তমান ঠিকানা{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Present Address)
               </span>{' '}
@@ -335,7 +359,7 @@ export function CadetForm({
               htmlFor="permanentAddressBn"
               className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ৬. স্থায়ী ঠিকানা{' '}
+              ৭. স্থায়ী ঠিকানা{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Permanent Address)
               </span>{' '}
@@ -363,7 +387,7 @@ export function CadetForm({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col">
               <label htmlFor="sscReg" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                ৭. এসএসসি রেজিস্ট্রেশন নাম্বার{' '}
+                ৮. এসএসসি রেজিস্ট্রেশন নাম্বার{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(SSC Reg. No.)</span>{' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
@@ -386,7 +410,7 @@ export function CadetForm({
 
             <div className="flex flex-col">
               <label htmlFor="hscReg" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                ৮. এইচএসসি রেজিস্ট্রেশন নাম্বার{' '}
+                ৯. এইচএসসি রেজিস্ট্রেশন নাম্বার{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(HSC Reg. No.)</span>{' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
@@ -432,7 +456,7 @@ export function CadetForm({
                 htmlFor="fatherNameBn"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ৯. পিতার নাম (বাংলায়){' '}
+                ১০. পিতার নাম (বাংলায়){' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <input
@@ -483,7 +507,7 @@ export function CadetForm({
                 htmlFor="motherNameBn"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১০. মাতার নাম (বাংলায়){' '}
+                ১১. মাতার নাম (বাংলায়){' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <input
@@ -534,7 +558,7 @@ export function CadetForm({
                 htmlFor="parentsPhone"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১১. পিতামাতার মোবাইল নাম্বার{' '}
+                ১২. পিতামাতার মোবাইল নাম্বার{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(Parents&apos; Mobile)</span>{' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
@@ -560,7 +584,7 @@ export function CadetForm({
                 htmlFor="annualIncome"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১২. পিতামাতার বার্ষিক আনুমানিক আয়{' '}
+                ১৩. পিতামাতার বার্ষিক আনুমানিক আয়{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(Annual Income)</span>
               </label>
               <input
@@ -582,7 +606,7 @@ export function CadetForm({
               htmlFor="workplaceAddressBn"
               className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ১৩. পিতামাতার কর্মস্থলের বিস্তারিত ঠিকানা{' '}
+              ১৪. পিতামাতার কর্মস্থলের বিস্তারিত ঠিকানা{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Parents&apos; Workplace Detailed Address)
               </span>
@@ -604,7 +628,7 @@ export function CadetForm({
               htmlFor="siblings"
               className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ১৪. ভাই ও বোনের সংখ্যা{' '}
+              ১৫. ভাই ও বোনের সংখ্যা{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">(Brothers &amp; Sisters)</span>
             </label>
             <input
@@ -641,7 +665,7 @@ export function CadetForm({
               htmlFor="skillsBn"
               className="mb-1 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ১৫. বিশেষ দক্ষতা বা অর্জন{' '}
+              ১৬. বিশেষ দক্ষতা বা অর্জন{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Special Skills / Achievements)
               </span>
@@ -662,7 +686,7 @@ export function CadetForm({
 
           <fieldset className="border-t border-slate-200/80 pt-5 dark:border-slate-800">
             <legend className="mb-2.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-              ১৬. কোনো সরকারি/বেসরকারি চাকরি হতে বহিষ্কৃত, পদত্যাগ বা বরখাস্ত হয়েছেন কিনা?{' '}
+              ১৭. কোনো সরকারি/বেসরকারি চাকরি হতে বহিষ্কৃত, পদত্যাগ বা বরখাস্ত হয়েছেন কিনা?{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Dismissed / Resigned / Terminated from any govt or private job?)
               </span>
@@ -731,7 +755,7 @@ export function CadetForm({
 
           <fieldset className="border-t border-slate-200/80 pt-5 dark:border-slate-800">
             <legend className="mb-2.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-              ১৭. দীর্ঘস্থায়ী কোনো রোগ আছে কিনা — হাঁপানি, ডায়াবেটিস, হৃদরোগ, উচ্চ রক্তচাপ, মৃগী রোগ ইত্যাদি{' '}
+              ১৮. দীর্ঘস্থায়ী কোনো রোগ আছে কিনা — হাঁপানি, ডায়াবেটিস, হৃদরোগ, উচ্চ রক্তচাপ, মৃগী রোগ ইত্যাদি{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">(Chronic Diseases)</span>
             </legend>
 
@@ -840,7 +864,7 @@ export function CadetForm({
                 htmlFor="cadetPhotoUpload"
                 className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১৮. ক্যাডেটের পাসপোর্ট সাইজ ছবি{' '}
+                ১৯. ক্যাডেটের পাসপোর্ট সাইজ ছবি{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">
                   (Cadet Passport Photo)
                 </span>{' '}
@@ -928,7 +952,7 @@ export function CadetForm({
                 htmlFor="nidPhotoUpload"
                 className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১৯. জন্মনিবন্ধন অথবা এনআইডি-এর ছবি{' '}
+                ২০. জন্মনিবন্ধন অথবা এনআইডি-এর ছবি{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">
                   (Birth Certificate / NID)
                 </span>{' '}

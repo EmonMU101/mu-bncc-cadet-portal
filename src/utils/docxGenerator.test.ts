@@ -77,11 +77,12 @@ function makeAsset(
 function makeSampleForm(): CadetFormData {
   return {
     ...INITIAL_CADET_FORM,
-    cadetNo: 'BNCC-MU-24018',
+    cadetNo: '২৫০৭১৭৬২',
     rank: 'ক্যাডেট কর্পোরাল (Cadet Corporal)',
     nameBn: 'মোঃ রফিকুল ইসলাম',
     nameEn: 'MD. RAFIQUL ISLAM',
     email: 'rafiq@example.com',
+    cadetMobile: '০১৭১১০০০০০০',
     presentAddressBn: 'জিন্দাবাজার, সিলেট-৩১০০',
     permanentAddressBn: 'গোলাপগঞ্জ, সিলেট-৩১৬০',
     sscReg: '1712345678',
@@ -141,7 +142,7 @@ test('generateCadetDocx builds valid A4 2-page .docx archive with Bengali/Englis
   const form = makeSampleForm();
   const result = await generateCadetDocx(form);
 
-  assert.equal(result.filename, 'BNCC-MU-24018 - ISLAM.docx');
+  assert.equal(result.filename, '25071762 - ISLAM.docx');
   assert.ok(result.byteSize > 1000);
   assert.ok(result.docxBase64.startsWith('UEsDB'), 'Expected PK zip base64 header');
 
@@ -153,9 +154,15 @@ test('generateCadetDocx builds valid A4 2-page .docx archive with Bengali/Englis
   assert.ok(documentXml.includes(`w:w="${A4_PAGE_WIDTH_TWIPS}"`));
   assert.ok(documentXml.includes(`w:h="${A4_PAGE_HEIGHT_TWIPS}"`));
 
-  // Verify Page 1 institutional header, Bengali & English particulars, no Nickname row, and Page 2 break
+  // Verify Page 1 institutional header, stacked bilingual cadetNo & rank, cadetMobile, and Page 2 break
   assert.ok(documentXml.includes('Metropolitan University BNCC Platoon'));
-  assert.ok(documentXml.includes('BNCC-MU-24018'));
+  assert.ok(documentXml.includes('২৫০৭১৭৬২'));
+  assert.ok(documentXml.includes('25071762'));
+  assert.ok(documentXml.includes('ক্যাডেট কর্পোরাল'));
+  assert.ok(documentXml.includes('Cadet Corporal'));
+  assert.equal(documentXml.includes('ক্যাডেট কর্পোরাল (Cadet Corporal)'), false);
+  assert.ok(documentXml.includes('ক্যাডেটের মোবাইল নম্বর'));
+  assert.ok(documentXml.includes('০১৭১১০০০০০০'));
   assert.ok(documentXml.includes('মোঃ রফিকুল ইসলাম'));
   assert.ok(documentXml.includes('MD. RAFIQUL ISLAM'));
   assert.ok(documentXml.includes('গোলাপগঞ্জ, সিলেট-৩১৬০'));

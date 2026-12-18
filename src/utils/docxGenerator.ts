@@ -17,7 +17,13 @@ import {
   WidthType,
 } from 'docx';
 import type { CadetFormData, CompressedImageAsset } from '../types/cadet';
-import { formatJobHistory, formatMedicalHistory } from './validation';
+import {
+  formatJobHistory,
+  formatMedicalHistory,
+  splitCadetRank,
+  toBanglaDigits,
+  toEnglishDigits,
+} from './validation';
 
 // Exact A4 portrait dimensions in twips (210mm x 297mm)
 export const A4_PAGE_WIDTH_TWIPS = 11906;
@@ -164,18 +170,23 @@ function buildImageRun(
 }
 
 function buildCadetRows(formData: CadetFormData): DocxFieldRow[] {
+  const trimmedCadetNo = formData.cadetNo.trim();
+  const { rankBn, rankEn } = splitCadetRank(formData.rank);
+
   return [
     {
       num: '০১',
       labelBn: 'ক্যাডেট নাম্বার',
       labelEn: 'Cadet Number',
-      singleValue: formData.cadetNo.trim() || '—',
+      valueBn: trimmedCadetNo ? toBanglaDigits(trimmedCadetNo) : '—',
+      valueEn: trimmedCadetNo ? toEnglishDigits(trimmedCadetNo) : undefined,
     },
     {
       num: '০২',
       labelBn: 'ক্যাডেটের পদবী',
       labelEn: 'Cadet Rank',
-      singleValue: formData.rank.trim() || '—',
+      valueBn: rankBn || '—',
+      valueEn: rankEn || undefined,
     },
     {
       num: '০৩',
@@ -192,80 +203,86 @@ function buildCadetRows(formData: CadetFormData): DocxFieldRow[] {
     },
     {
       num: '০৫',
+      labelBn: 'ক্যাডেটের মোবাইল নম্বর',
+      labelEn: 'Mobile Number',
+      singleValue: formData.cadetMobile.trim() || '—',
+    },
+    {
+      num: '০৬',
       labelBn: 'বর্তমান ঠিকানা',
       labelEn: 'Present Address',
       singleValue: formData.presentAddressBn.trim() || '—',
     },
     {
-      num: '০৬',
+      num: '০৭',
       labelBn: 'স্থায়ী ঠিকানা',
       labelEn: 'Permanent Address',
       singleValue: formData.permanentAddressBn.trim() || '—',
     },
     {
-      num: '০৭',
+      num: '০৮',
       labelBn: 'এসএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'SSC Registration No.',
       singleValue: formData.sscReg.trim() || '—',
     },
     {
-      num: '০৮',
+      num: '০৯',
       labelBn: 'এইচএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'HSC Registration No.',
       singleValue: formData.hscReg.trim() || '—',
     },
     {
-      num: '০৯',
+      num: '১০',
       labelBn: 'পিতার নাম',
       labelEn: "Father's Name",
       valueBn: formData.fatherNameBn.trim() || '—',
       valueEn: formData.fatherNameEn.trim() || '—',
     },
     {
-      num: '১০',
+      num: '১১',
       labelBn: 'মাতার নাম',
       labelEn: "Mother's Name",
       valueBn: formData.motherNameBn.trim() || '—',
       valueEn: formData.motherNameEn.trim() || '—',
     },
     {
-      num: '১১',
+      num: '১২',
       labelBn: 'পিতামাতার মোবাইল নাম্বার',
       labelEn: "Parents' Mobile",
       singleValue: formData.parentsPhone.trim() || '—',
     },
     {
-      num: '১২',
+      num: '১৩',
       labelBn: 'পিতামাতার বার্ষিক আয়',
       labelEn: 'Estimated Annual Income',
       singleValue: formData.annualIncome.trim() || '—',
     },
     {
-      num: '১৩',
+      num: '১৪',
       labelBn: 'পিতামাতার কর্মস্থলের ঠিকানা',
       labelEn: "Parents' Workplace Address",
       singleValue: formData.workplaceAddressBn.trim() || '—',
     },
     {
-      num: '১৪',
+      num: '১৫',
       labelBn: 'ভাই ও বোনের সংখ্যা',
       labelEn: 'Brothers & Sisters',
       singleValue: formData.siblings.trim() || '—',
     },
     {
-      num: '১৫',
+      num: '১৬',
       labelBn: 'বিশেষ দক্ষতা বা অর্জন',
       labelEn: 'Special Skills / Achievements',
       singleValue: formData.skillsBn.trim() || '—',
     },
     {
-      num: '১৬',
+      num: '১৭',
       labelBn: 'চাকরি হতে বহিষ্কৃত/পদত্যাগ',
       labelEn: 'Dismissed / Resigned History',
       singleValue: formatJobHistory(formData),
     },
     {
-      num: '১৭',
+      num: '১৮',
       labelBn: 'দীর্ঘস্থায়ী রোগের তথ্য',
       labelEn: 'Chronic Diseases / Medical',
       singleValue: formatMedicalHistory(formData),
@@ -386,8 +403,8 @@ function buildDataTable(formData: CadetFormData): Table {
   };
 
   const compactMargins = {
-    top: 48,
-    bottom: 48,
+    top: 40,
+    bottom: 40,
     left: 100,
     right: 100,
   };
@@ -460,13 +477,17 @@ function buildDataTable(formData: CadetFormData): Table {
           ]
         : [
             new Paragraph({
-              spacing: { before: 0, after: 15 },
+              spacing: { before: 0, after: row.valueEn ? 15 : 0 },
               children: [buildTextRun(row.valueBn || '—', { bold: true, size: 19, color: '0F172A' })],
             }),
-            new Paragraph({
-              spacing: { before: 0, after: 0 },
-              children: [buildTextRun(row.valueEn || '—', { size: 18, color: '334155' })],
-            }),
+            ...(row.valueEn
+              ? [
+                  new Paragraph({
+                    spacing: { before: 0, after: 0 },
+                    children: [buildTextRun(row.valueEn, { size: 18, color: '334155' })],
+                  }),
+                ]
+              : []),
           ];
 
     return new TableRow({
@@ -532,10 +553,13 @@ function buildDataTable(formData: CadetFormData): Table {
 }
 
 function buildPageTwoChildren(formData: CadetFormData): Array<Paragraph | Table> {
+  const { rankBn, rankEn } = splitCadetRank(formData.rank);
+  const rankDisplay = rankEn ? `${rankBn} · ${rankEn}` : rankBn;
+  const normalizedCadetNo = toEnglishDigits(formData.cadetNo.trim());
   const cadetTitle = [
     formData.nameEn.trim() || formData.nameBn.trim() || 'Cadet',
-    formData.rank.trim(),
-    formData.cadetNo.trim(),
+    rankDisplay,
+    normalizedCadetNo,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -613,9 +637,10 @@ function buildPageTwoChildren(formData: CadetFormData): Array<Paragraph | Table>
 }
 
 export function buildCadetDocument(formData: CadetFormData): Document {
+  const normalizedCadetNo = toEnglishDigits(formData.cadetNo.trim());
   return new Document({
     creator: 'Metropolitan University BNCC Platoon',
-    title: `MU BNCC Cadet Profile - ${formData.cadetNo.trim() || 'Cadet'}`,
+    title: `MU BNCC Cadet Profile - ${normalizedCadetNo || 'Cadet'}`,
     description: 'Official 2-page editable A4 Cadet Profile Form',
     styles: {
       default: {
@@ -668,7 +693,8 @@ export async function generateCadetDocx(
   const docxBase64 = await Packer.toBase64String(doc);
   const docxBytes = base64ToUint8Array(docxBase64);
   const shortName = deriveShortName(formData.nameEn, formData.nameBn);
-  const filename = buildDocxFilename(formData.cadetNo, shortName);
+  const normalizedCadetNo = toEnglishDigits(formData.cadetNo.trim());
+  const filename = buildDocxFilename(normalizedCadetNo, shortName);
 
   return {
     docxBase64,

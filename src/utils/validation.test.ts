@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CADET_RANK_OPTIONS,
   INITIAL_CADET_FORM,
   validateCadetForm,
   formatMedicalHistory,
   formatJobHistory,
   buildSubmissionPayload,
   calculateFormCompletion,
+  toBanglaDigits,
+  toEnglishDigits,
+  splitCadetRank,
 } from './validation';
 import type { CadetFormData, CompressedImageAsset } from '../types/cadet';
 
@@ -26,6 +30,7 @@ function makeValidForm(overrides: Partial<CadetFormData> = {}): CadetFormData {
     cadetNo: 'BNCC-MU-24018',
     rank: 'ক্যাডেট (Cadet)',
     email: 'rafiqul@example.com',
+    cadetMobile: '01711223344',
     presentAddressBn: 'জিন্দাবাজার, সিলেট-৩১০০',
     permanentAddressBn: 'গোলাপগঞ্জ, সিলেট-৩১৬০',
     sscReg: '1712345678',
@@ -49,6 +54,7 @@ test('validateCadetForm reports all missing required dual-language fields on emp
   assert.ok(errors.cadetNo);
   assert.ok(errors.rank);
   assert.ok(errors.email);
+  assert.ok(errors.cadetMobile);
   assert.ok(errors.presentAddressBn);
   assert.ok(errors.permanentAddressBn);
   assert.ok(errors.sscReg);
@@ -101,18 +107,43 @@ test('formatMedicalHistory and formatJobHistory produce expected summaries', () 
   assert.equal(formatJobHistory(jobYes), 'হ্যাঁ — Resigned in 2024');
 });
 
-test('buildSubmissionPayload includes all new keys plus docxBase64 and excludes raw image base64 keys', () => {
+test('toBanglaDigits and toEnglishDigits convert digits cleanly while preserving non-digits', () => {
+  assert.equal(toBanglaDigits('25071762'), '২৫০৭১৭৬২');
+  assert.equal(toBanglaDigits('BNCC-24099'), 'BNCC-২৪০৯৯');
+  assert.equal(toEnglishDigits('২৫০৭১৭৬২'), '25071762');
+  assert.equal(toEnglishDigits('BNCC-২৪০৯৯'), 'BNCC-24099');
+});
+
+test('splitCadetRank splits all 5 CADET_RANK_OPTIONS cleanly without parentheses', () => {
+  for (const option of CADET_RANK_OPTIONS) {
+    const { rankBn, rankEn } = splitCadetRank(option);
+    assert.ok(rankBn.length > 0);
+    assert.ok(rankEn.length > 0);
+    assert.equal(rankBn.includes('('), false);
+    assert.equal(rankEn.includes('('), false);
+    assert.equal(rankEn.includes(')'), false);
+  }
+  assert.deepEqual(splitCadetRank('ক্যাডেট কর্পোরাল (Cadet Corporal)'), {
+    rankBn: 'ক্যাডেট কর্পোরাল',
+    rankEn: 'Cadet Corporal',
+  });
+});
+
+test('buildSubmissionPayload includes cadetMobile, normalizes cadetNo to English digits, and keeps docxBase64', () => {
   const form = makeValidForm({
+    cadetNo: '২৫০৭১৭৬২',
+    cadetMobile: '০১৭১১২২৩৩৪৪',
     annualIncome: '420000',
     siblings: '2',
     skillsBn: 'বিতর্ক ও ফুটবল',
     workplaceAddressBn: 'জিন্দাবাজার, সিলেট',
   });
   const payload = buildSubmissionPayload(form, 'UEsDBBQAAAAIA');
-  assert.equal(payload.cadetNo, 'BNCC-MU-24018');
+  assert.equal(payload.cadetNo, '25071762');
   assert.equal(payload.rank, 'ক্যাডেট (Cadet)');
   assert.equal(payload.nameBn, 'মোঃ রফিকুল ইসলাম');
   assert.equal(payload.nameEn, 'Md. Rafiqul Islam');
+  assert.equal(payload.cadetMobile, '০১৭১১২২৩৩৪৪');
   assert.equal(payload.parentsPhone, '01711000000');
   assert.equal(payload.skillsBn, 'বিতর্ক ও ফুটবল');
   assert.equal(payload.workplaceAddressBn, 'জিন্দাবাজার, সিলেট');
@@ -129,7 +160,7 @@ test('buildSubmissionPayload includes all new keys plus docxBase64 and excludes 
   assert.equal('nidPhotoBase64' in payload, false);
 });
 
-test('calculateFormCompletion tracks all 16 required fields accurately', () => {
-  assert.deepEqual(calculateFormCompletion(INITIAL_CADET_FORM), { completed: 0, total: 16 });
-  assert.deepEqual(calculateFormCompletion(makeValidForm()), { completed: 16, total: 16 });
+test('calculateFormCompletion tracks all 17 required fields accurately', () => {
+  assert.deepEqual(calculateFormCompletion(INITIAL_CADET_FORM), { completed: 0, total: 17 });
+  assert.deepEqual(calculateFormCompletion(makeValidForm()), { completed: 17, total: 17 });
 });

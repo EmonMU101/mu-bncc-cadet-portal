@@ -1,6 +1,12 @@
 import { Download, Loader2 } from 'lucide-react';
 import type { CadetFormData } from '../types/cadet';
-import { formatJobHistory, formatMedicalHistory } from '../utils/validation';
+import {
+  formatJobHistory,
+  formatMedicalHistory,
+  splitCadetRank,
+  toBanglaDigits,
+  toEnglishDigits,
+} from '../utils/validation';
 import { BnccCrest } from './BnccCrest';
 
 interface A4DocumentPreviewProps {
@@ -26,6 +32,10 @@ export function A4DocumentPreview({
   onDownloadDocx,
   compactMode = false,
 }: A4DocumentPreviewProps) {
+  const trimmedCadetNo = formData.cadetNo.trim();
+  const normalizedCadetNo = trimmedCadetNo ? toEnglishDigits(trimmedCadetNo) : '';
+  const { rankBn, rankEn } = splitCadetRank(formData.rank);
+
   const rows: PreviewRow[] = [
     {
       num: '০১',
@@ -38,14 +48,16 @@ export function A4DocumentPreview({
       num: '০২',
       labelBn: 'ক্যাডেট নাম্বার',
       labelEn: 'Cadet Number',
-      singleValue: formData.cadetNo.trim() || '—',
+      valueBn: trimmedCadetNo ? toBanglaDigits(trimmedCadetNo) : '—',
+      valueEn: trimmedCadetNo ? toEnglishDigits(trimmedCadetNo) : undefined,
       isNumeric: true,
     },
     {
       num: '০৩',
       labelBn: 'ক্যাডেটের পদবী',
       labelEn: 'Cadet Rank',
-      singleValue: formData.rank.trim() || '—',
+      valueBn: rankBn || '—',
+      valueEn: rankEn || undefined,
     },
     {
       num: '০৪',
@@ -55,85 +67,92 @@ export function A4DocumentPreview({
     },
     {
       num: '০৫',
+      labelBn: 'ক্যাডেটের মোবাইল নম্বর',
+      labelEn: 'Mobile Number',
+      singleValue: formData.cadetMobile.trim() || '—',
+      isNumeric: true,
+    },
+    {
+      num: '০৬',
       labelBn: 'বর্তমান ঠিকানা',
       labelEn: 'Present Address',
       singleValue: formData.presentAddressBn.trim() || '—',
     },
     {
-      num: '০৬',
+      num: '০৭',
       labelBn: 'স্থায়ী ঠিকানা',
       labelEn: 'Permanent Address',
       singleValue: formData.permanentAddressBn.trim() || '—',
     },
     {
-      num: '০৭',
+      num: '০৮',
       labelBn: 'এসএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'SSC Registration No.',
       singleValue: formData.sscReg.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '০৮',
+      num: '০৯',
       labelBn: 'এইচএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'HSC Registration No.',
       singleValue: formData.hscReg.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '০৯',
+      num: '১০',
       labelBn: 'পিতার নাম',
       labelEn: "Father's Name",
       valueBn: formData.fatherNameBn.trim() || '—',
       valueEn: formData.fatherNameEn.trim() || '—',
     },
     {
-      num: '১০',
+      num: '১১',
       labelBn: 'মাতার নাম',
       labelEn: "Mother's Name",
       valueBn: formData.motherNameBn.trim() || '—',
       valueEn: formData.motherNameEn.trim() || '—',
     },
     {
-      num: '১১',
+      num: '১২',
       labelBn: 'পিতামাতার মোবাইল নাম্বার',
       labelEn: "Parents' Mobile",
       singleValue: formData.parentsPhone.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১২',
+      num: '১৩',
       labelBn: 'পিতামাতার বার্ষিক আয়',
       labelEn: 'Estimated Annual Income',
       singleValue: formData.annualIncome.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১৩',
+      num: '১৪',
       labelBn: 'পিতামাতার কর্মস্থলের ঠিকানা',
       labelEn: "Parents' Workplace Address",
       singleValue: formData.workplaceAddressBn.trim() || '—',
     },
     {
-      num: '১৪',
+      num: '১৫',
       labelBn: 'ভাই ও বোনের সংখ্যা',
       labelEn: 'Brothers & Sisters',
       singleValue: formData.siblings.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১৫',
+      num: '১৬',
       labelBn: 'বিশেষ দক্ষতা বা অর্জন',
       labelEn: 'Special Skills / Achievements',
       singleValue: formData.skillsBn.trim() || '—',
     },
     {
-      num: '১৬',
+      num: '১৭',
       labelBn: 'চাকরি হতে বহিষ্কৃত/পদত্যাগ',
       labelEn: 'Dismissed / Resigned History',
       singleValue: formatJobHistory(formData),
     },
     {
-      num: '১৭',
+      num: '১৮',
       labelBn: 'দীর্ঘস্থায়ী রোগের তথ্য',
       labelEn: 'Chronic Diseases / Medical',
       singleValue: formatMedicalHistory(formData),
@@ -182,11 +201,11 @@ export function A4DocumentPreview({
           <article
             aria-label="A4 Page 1: Cadet Information Form"
             data-testid="a4-page-1"
-            className="a4-sheet a4-page-break shrink-0 flex flex-col justify-between bg-[#FFFFFF] p-8 text-[#0F172A]"
+            className="a4-sheet a4-page-break shrink-0 flex flex-col justify-between bg-[#FFFFFF] p-7 text-[#0F172A]"
           >
             <div>
               {/* Top Official Header + Top-Right Passport Photo */}
-              <div className="flex items-start justify-between gap-6 border-b-2 border-[#8B1E24] pb-4">
+              <div className="flex items-start justify-between gap-6 border-b-2 border-[#8B1E24] pb-3">
                 <div className="flex items-start gap-3.5 pt-0.5">
                   <BnccCrest className="h-14 w-14 shrink-0" />
                   <div>
@@ -236,8 +255,8 @@ export function A4DocumentPreview({
                 </div>
               </div>
 
-              {/* Formal 17-Row Bilingual Data Table */}
-              <div className="mt-3.5">
+              {/* Formal 18-Row Bilingual Data Table */}
+              <div className="mt-3">
                 <table className="w-full border-collapse border border-[#CBD5E1] text-left text-[11px]">
                   <thead>
                     <tr className="bg-[#1E293B] text-[#FFFFFF]">
@@ -258,10 +277,10 @@ export function A4DocumentPreview({
                         key={row.num}
                         className={idx % 2 === 1 ? 'bg-[#F8FAFC]' : 'bg-[#FFFFFF]'}
                       >
-                        <td className="border border-[#CBD5E1] px-2 py-1 text-center text-[12px] font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
+                        <td className="border border-[#CBD5E1] px-2 py-[3.5px] text-center text-[12px] font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
                           {row.num}
                         </td>
-                        <td className="border border-[#CBD5E1] px-2.5 py-1 align-top">
+                        <td className="border border-[#CBD5E1] px-2.5 py-[3.5px] align-top">
                           <span className="font-semibold leading-tight text-[#1E293B]">
                             {row.labelBn}
                           </span>
@@ -269,7 +288,7 @@ export function A4DocumentPreview({
                             {row.labelEn}
                           </span>
                         </td>
-                        <td className="border border-[#CBD5E1] px-2.5 py-1 align-top text-[#0F172A] whitespace-pre-wrap break-words">
+                        <td className="border border-[#CBD5E1] px-2.5 py-[3.5px] align-top text-[#0F172A] whitespace-pre-wrap break-words">
                           {row.singleValue !== undefined ? (
                             <span
                               className={
@@ -282,12 +301,26 @@ export function A4DocumentPreview({
                             </span>
                           ) : (
                             <div className="space-y-0.5">
-                              <div className="font-medium leading-snug text-[#0F172A]">
+                              <div
+                                className={
+                                  row.isNumeric
+                                    ? 'font-numeric text-[12px] leading-snug text-[#0F172A]'
+                                    : 'font-medium leading-snug text-[#0F172A]'
+                                }
+                              >
                                 {row.valueBn}
                               </div>
-                              <div className="text-[10.5px] leading-snug text-[#334155]">
-                                {row.valueEn}
-                              </div>
+                              {row.valueEn && (
+                                <div
+                                  className={
+                                    row.isNumeric
+                                      ? 'font-numeric text-[11px] leading-snug text-[#334155]'
+                                      : 'text-[10.5px] leading-snug text-[#334155]'
+                                  }
+                                >
+                                  {row.valueEn}
+                                </div>
+                              )}
                             </div>
                           )}
                         </td>
@@ -299,7 +332,7 @@ export function A4DocumentPreview({
             </div>
 
             {/* Page 1 Footer */}
-            <div className="mt-4 flex items-center justify-center border-t border-[#E2E8F0] pt-3">
+            <div className="mt-3 flex items-center justify-center border-t border-[#E2E8F0] pt-2.5">
               <div className="font-numeric text-center text-[10px] text-[#94A3B8]">
                 Page 1 of 2
               </div>
@@ -332,11 +365,13 @@ export function A4DocumentPreview({
                   <p className="font-semibold text-[#1E293B]">
                     {formData.nameEn.trim() || formData.nameBn.trim() || 'Cadet Name'}
                   </p>
-                  {formData.rank.trim() && (
-                    <p className="text-[11px] text-[#475569]">{formData.rank.trim()}</p>
+                  {rankBn && (
+                    <p className="text-[11px] text-[#475569]">
+                      {rankEn ? `${rankBn} · ${rankEn}` : rankBn}
+                    </p>
                   )}
                   <p className="font-numeric text-[#64748B]">
-                    {formData.cadetNo.trim() || 'Cadet No.'}
+                    {normalizedCadetNo || 'Cadet No.'}
                   </p>
                 </div>
               </div>

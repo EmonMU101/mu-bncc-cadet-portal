@@ -15,6 +15,7 @@ export interface CadetFormData {
   cadetNo: string;
   rank: string;
   email: string;
+  cadetMobile: string;
   presentAddressBn: string;
   sameAsPresentAddress: boolean;
   permanentAddressBn: string;
@@ -72,6 +73,7 @@ export interface SubmissionPayload {
   sscReg: string;
   hscReg: string;
   email: string;
+  cadetMobile: string;
   presentAddressBn: string;
   permanentAddressBn: string;
   skillsBn: string;
