@@ -9,7 +9,7 @@ Official Cadet Profile & Data Collection Portal for **Metropolitan University BN
 - **High-Legibility Typography & Theme:** Uses `Noto Sans Bengali`, `Plus Jakarta Sans`, `Rajdhani`, and tabular `JetBrains Mono` for crisp digit readability across IDs, registration numbers, and phone numbers, with Light/Dark theme persistence.
 - **2-Page A4 Preview & PDF Export:** Generates a print-ready 2-page A4 PDF (`Page 1`: Cadet Information Form with passport photo, `Page 2`: Birth Certificate / NID attachment) via `html2canvas` and `jsPDF`.
 - **Google Apps Script Submission & Gated Admin Settings:** Submits structured cadet data and base64 PDF directly to the platoon's Apps Script webhook. Admin webhook configuration stays hidden behind `?admin=bncc2026` or `Ctrl+Shift+A` (`Cmd+Shift+A` on macOS).
-- **Optional AI Document Auto-Fill:** When configured with `VITE_GEMINI_API_KEY`, cadets can auto-extract names and address directly in the browser from an uploaded NID or Birth Certificate image using Gemini 2.5 Flash.
+- **Optional AI Document Auto-Fill:** When configured with `VITE_GEMINI_API_KEY`, cadets can auto-extract names and address directly in the browser from an uploaded NID or Birth Certificate image using Gemini 3.5 Flash-Lite.
 
 ## Tech Stack
 

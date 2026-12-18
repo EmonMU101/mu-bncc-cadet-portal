@@ -81,7 +81,7 @@ test('extractDocumentWithGemini rejects OK response if content-type is not appli
   );
 });
 
-test('extractDocumentWithGemini calls Gemini 2.5 Flash endpoint directly and parses JSON candidate', async () => {
+test('extractDocumentWithGemini calls Gemini 3.5 Flash-Lite endpoint directly and parses JSON candidate', async () => {
   let requestedUrl = '';
   const mockFetch: typeof fetch = async (input) => {
     requestedUrl = String(input);
@@ -115,7 +115,7 @@ test('extractDocumentWithGemini calls Gemini 2.5 Flash endpoint directly and par
 
   assert.equal(
     requestedUrl,
-    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=AIzaFakeKey'
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=AIzaFakeKey'
   );
   assert.equal(data.nameBn, 'ইমন');
   assert.equal(data.nameEn, 'Emon');
