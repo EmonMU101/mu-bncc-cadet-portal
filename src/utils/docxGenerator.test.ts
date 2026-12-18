@@ -159,6 +159,10 @@ test('generateCadetDocx builds valid A4 2-page .docx archive with Bengali/Englis
   assert.ok(documentXml.includes('মোঃ রফিকুল ইসলাম'));
   assert.ok(documentXml.includes('MD. RAFIQUL ISLAM'));
   assert.ok(documentXml.includes('গোলাপগঞ্জ, সিলেট-৩১৬০'));
+  assert.ok(documentXml.includes('তথ্যের বিবরণ'));
+  assert.ok(documentXml.includes('প্রদত্ত তথ্য'));
+  assert.equal(documentXml.includes('(Field)'), false);
+  assert.equal(documentXml.includes('(Particulars · বাংলা ও English)'), false);
   assert.equal(documentXml.includes('ডাকনাম'), false);
   assert.equal(documentXml.includes('Nickname'), false);
   assert.ok(documentXml.includes('w:type="page"'));

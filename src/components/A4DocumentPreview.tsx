@@ -245,10 +245,10 @@ export function A4DocumentPreview({
                         নং
                       </th>
                       <th className="w-[34%] border border-[#CBD5E1] px-2.5 py-1.5 font-semibold">
-                        তথ্যের বিবরণ (Field)
+                        তথ্যের বিবরণ
                       </th>
                       <th className="border border-[#CBD5E1] px-2.5 py-1.5 font-semibold">
-                        প্রদত্ত তথ্য (Particulars · বাংলা ও English)
+                        প্রদত্ত তথ্য
                       </th>
                     </tr>
                   </thead>

@@ -420,7 +420,7 @@ function buildDataTable(formData: CadetFormData): Table {
           new Paragraph({
             spacing: { before: 0, after: 0 },
             children: [
-              buildTextRun('তথ্যের বিবরণ (Field)', { bold: true, size: 19, color: 'FFFFFF' }),
+              buildTextRun('তথ্যের বিবরণ', { bold: true, size: 19, color: 'FFFFFF' }),
             ],
           }),
         ],
@@ -435,7 +435,7 @@ function buildDataTable(formData: CadetFormData): Table {
           new Paragraph({
             spacing: { before: 0, after: 0 },
             children: [
-              buildTextRun('প্রদত্ত তথ্য (Particulars · বাংলা ও English)', {
+              buildTextRun('প্রদত্ত তথ্য', {
                 bold: true,
                 size: 19,
                 color: 'FFFFFF',
