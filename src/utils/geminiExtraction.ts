@@ -14,8 +14,9 @@ const EXTRACTION_PROMPT =
   '4) Present Address if visible in Bengali (presentAddressBn), ' +
   '5) Permanent Address if visible in Bengali (permanentAddressBn), ' +
   '6) documentType ("NID", "Birth Certificate", or "Unknown"). ' +
+  'IMPORTANT: Return ALL English fields (nameEn, fatherNameEn, motherNameEn, and any English text fields) strictly in ALL CAPS (UPPERCASE CAPITAL LETTERS, e.g., "RAHAD AHMED EMON"). ' +
   'If the document prints only one language (e.g., only Bengali or only English) for a detected name field, ' +
-  'extract it accurately and provide its natural standard transliteration in the other language. ' +
+  'extract it accurately and provide its natural standard transliteration in the other language (in ALL CAPS for English). ' +
   'Return empty string "" for any field that is not visible or legible in the document. Do not invent missing fields.';
 
 interface GeminiGenerateContentResponse {
@@ -62,13 +63,15 @@ export function parseGeminiDocumentJson(rawText: string): ExtractedDocumentData 
     return typeof val === 'string' ? val.trim() : '';
   };
 
+  const pickUpperString = (key: string): string => pickString(key).toUpperCase();
+
   return {
     nameBn: pickString('nameBn'),
-    nameEn: pickString('nameEn'),
+    nameEn: pickUpperString('nameEn'),
     fatherNameBn: pickString('fatherNameBn'),
-    fatherNameEn: pickString('fatherNameEn'),
+    fatherNameEn: pickUpperString('fatherNameEn'),
     motherNameBn: pickString('motherNameBn'),
-    motherNameEn: pickString('motherNameEn'),
+    motherNameEn: pickUpperString('motherNameEn'),
     presentAddressBn: pickString('presentAddressBn'),
     permanentAddressBn: pickString('permanentAddressBn'),
     documentType: pickString('documentType') || 'Unknown',

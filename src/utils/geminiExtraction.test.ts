@@ -20,11 +20,11 @@ test('parseGeminiDocumentJson parses fenced JSON and normalizes fields', () => {
   );
   assert.deepEqual(result, {
     nameBn: 'রাহাদ',
-    nameEn: 'Rahad',
+    nameEn: 'RAHAD',
     fatherNameBn: 'পিতা',
-    fatherNameEn: 'Father',
+    fatherNameEn: 'FATHER',
     motherNameBn: 'মাতা',
-    motherNameEn: 'Mother',
+    motherNameEn: 'MOTHER',
     presentAddressBn: 'সিলেট',
     permanentAddressBn: 'গোলাপগঞ্জ, সিলেট',
     documentType: 'NID',
@@ -119,7 +119,7 @@ test('extractDocumentWithGemini calls Gemini 3.5 Flash-Lite endpoint directly an
     'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=AIzaFakeKey'
   );
   assert.equal(data.nameBn, 'ইমন');
-  assert.equal(data.nameEn, 'Emon');
+  assert.equal(data.nameEn, 'EMON');
   assert.equal(data.presentAddressBn, 'সিলেট');
   assert.equal(data.permanentAddressBn, 'গোলাপগঞ্জ, সিলেট');
 });

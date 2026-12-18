@@ -84,6 +84,7 @@ async function startServer() {
               '3) Mother\'s Name (motherNameBn and motherNameEn), ' +
               '4) Present Address if visible in Bengali (presentAddressBn), ' +
               '5) Permanent Address if visible in Bengali (permanentAddressBn). ' +
+              'Return ALL English fields (nameEn, fatherNameEn, motherNameEn) strictly in ALL CAPS (UPPERCASE CAPITAL LETTERS). ' +
               'If the document prints only one language (e.g., only Bengali or only English) for a detected name field, ' +
               'extract it accurately and provide its natural standard transliteration in the other language. ' +
               'Return empty string "" for any field that is not visible or legible in the document. Do not invent missing fields.',
@@ -171,11 +172,11 @@ async function startServer() {
 
       res.json({
         nameBn: (parsed.nameBn || '').trim(),
-        nameEn: (parsed.nameEn || '').trim(),
+        nameEn: (parsed.nameEn || '').trim().toUpperCase(),
         fatherNameBn: (parsed.fatherNameBn || '').trim(),
-        fatherNameEn: (parsed.fatherNameEn || '').trim(),
+        fatherNameEn: (parsed.fatherNameEn || '').trim().toUpperCase(),
         motherNameBn: (parsed.motherNameBn || '').trim(),
-        motherNameEn: (parsed.motherNameEn || '').trim(),
+        motherNameEn: (parsed.motherNameEn || '').trim().toUpperCase(),
         presentAddressBn: (parsed.presentAddressBn || '').trim(),
         permanentAddressBn: (parsed.permanentAddressBn || '').trim(),
         documentType: (parsed.documentType || 'Unknown').trim(),

@@ -132,19 +132,24 @@ export default function App() {
   };
 
   const handleApplyAiExtraction = (extracted: ExtractedDocumentData) => {
+    const toUpper = (val?: string) => (val ? val.trim().toUpperCase() : '');
+    const nameEnUpper = toUpper(extracted.nameEn);
+    const fatherNameEnUpper = toUpper(extracted.fatherNameEn);
+    const motherNameEnUpper = toUpper(extracted.motherNameEn);
+
     setFormData((prev) => ({
       ...prev,
-      nameBn: extracted.nameBn ? extracted.nameBn : prev.nameBn,
-      nameEn: extracted.nameEn ? extracted.nameEn : prev.nameEn,
-      fatherNameBn: extracted.fatherNameBn ? extracted.fatherNameBn : prev.fatherNameBn,
-      fatherNameEn: extracted.fatherNameEn ? extracted.fatherNameEn : prev.fatherNameEn,
-      motherNameBn: extracted.motherNameBn ? extracted.motherNameBn : prev.motherNameBn,
-      motherNameEn: extracted.motherNameEn ? extracted.motherNameEn : prev.motherNameEn,
+      nameBn: extracted.nameBn ? extracted.nameBn.trim() : prev.nameBn,
+      nameEn: nameEnUpper || prev.nameEn,
+      fatherNameBn: extracted.fatherNameBn ? extracted.fatherNameBn.trim() : prev.fatherNameBn,
+      fatherNameEn: fatherNameEnUpper || prev.fatherNameEn,
+      motherNameBn: extracted.motherNameBn ? extracted.motherNameBn.trim() : prev.motherNameBn,
+      motherNameEn: motherNameEnUpper || prev.motherNameEn,
       presentAddressBn: extracted.presentAddressBn
-        ? extracted.presentAddressBn
+        ? extracted.presentAddressBn.trim()
         : prev.presentAddressBn,
       permanentAddressBn: extracted.permanentAddressBn
-        ? extracted.permanentAddressBn
+        ? extracted.permanentAddressBn.trim()
         : prev.permanentAddressBn,
       sameAsPresentAddress: extracted.permanentAddressBn ? false : prev.sameAsPresentAddress,
     }));
@@ -152,11 +157,11 @@ export default function App() {
     setErrors((prev) => {
       const next = { ...prev };
       if (extracted.nameBn) delete next.nameBn;
-      if (extracted.nameEn) delete next.nameEn;
+      if (nameEnUpper) delete next.nameEn;
       if (extracted.fatherNameBn) delete next.fatherNameBn;
-      if (extracted.fatherNameEn) delete next.fatherNameEn;
+      if (fatherNameEnUpper) delete next.fatherNameEn;
       if (extracted.motherNameBn) delete next.motherNameBn;
-      if (extracted.motherNameEn) delete next.motherNameEn;
+      if (motherNameEnUpper) delete next.motherNameEn;
       if (extracted.presentAddressBn) delete next.presentAddressBn;
       if (extracted.permanentAddressBn) delete next.permanentAddressBn;
       return next;

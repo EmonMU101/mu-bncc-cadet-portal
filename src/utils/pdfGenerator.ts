@@ -1,16 +1,59 @@
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 
-const A4_WIDTH_PX = 794; // 210mm at 96dpi
-const A4_WIDTH_MM = 210;
-const A4_HEIGHT_MM = 297;
-const MAX_PDF_BASE64_BYTES = 2.9 * 1024 * 1024; // Keep strictly under 3MB
+export const A4_WIDTH_PX = 794; // exact 210mm at 96dpi
+export const A4_HEIGHT_PX = 1123; // exact 297mm at 96dpi
+export const A4_WIDTH_MM = 210;
+export const A4_HEIGHT_MM = 297;
+const MAX_PDF_BASE64_BYTES = 3.8 * 1024 * 1024; // Keep safely under ~4MB payload ceiling
 
 export interface GeneratedPdfResult {
   pdfBase64: string;
   byteSize: number;
   filename: string;
   download: () => void;
+}
+
+export interface PdfPlacement {
+  renderWidth: number;
+  renderHeight: number;
+  offsetX: number;
+  offsetY: number;
+}
+
+export function computeProportionalPdfPlacement(
+  canvasWidth: number,
+  canvasHeight: number,
+  pageWidthMm: number = A4_WIDTH_MM,
+  pageHeightMm: number = A4_HEIGHT_MM
+): PdfPlacement {
+  if (canvasWidth <= 0 || canvasHeight <= 0) {
+    return {
+      renderWidth: pageWidthMm,
+      renderHeight: pageHeightMm,
+      offsetX: 0,
+      offsetY: 0,
+    };
+  }
+
+  const ratio = Math.min(pageWidthMm / canvasWidth, pageHeightMm / canvasHeight);
+  const renderWidth = canvasWidth * ratio;
+  const renderHeight = canvasHeight * ratio;
+  const offsetX = (pageWidthMm - renderWidth) / 2;
+  const offsetY = 0;
+
+  return { renderWidth, renderHeight, offsetX, offsetY };
+}
+
+function addCanvasPageToPdf(pdf: jsPDF, canvas: HTMLCanvasElement, jpegQuality: number): void {
+  const imgData = canvas.toDataURL('image/jpeg', jpegQuality);
+  const { renderWidth, renderHeight, offsetX, offsetY } = computeProportionalPdfPlacement(
+    canvas.width,
+    canvas.height,
+    A4_WIDTH_MM,
+    A4_HEIGHT_MM
+  );
+  pdf.addImage(imgData, 'JPEG', offsetX, offsetY, renderWidth, renderHeight, undefined, 'FAST');
 }
 
 function buildPdfFromCanvases(
@@ -25,20 +68,10 @@ function buildPdfFromCanvases(
     compress: true,
   });
 
-  const page1Img = page1Canvas.toDataURL('image/jpeg', jpegQuality);
-  const page1HeightMm = Math.min(
-    A4_HEIGHT_MM,
-    (page1Canvas.height * A4_WIDTH_MM) / page1Canvas.width
-  );
-  pdf.addImage(page1Img, 'JPEG', 0, 0, A4_WIDTH_MM, page1HeightMm, undefined, 'FAST');
+  addCanvasPageToPdf(pdf, page1Canvas, jpegQuality);
 
   pdf.addPage('a4', 'portrait');
-  const page2Img = page2Canvas.toDataURL('image/jpeg', jpegQuality);
-  const page2HeightMm = Math.min(
-    A4_HEIGHT_MM,
-    (page2Canvas.height * A4_WIDTH_MM) / page2Canvas.width
-  );
-  pdf.addImage(page2Img, 'JPEG', 0, 0, A4_WIDTH_MM, page2HeightMm, undefined, 'FAST');
+  addCanvasPageToPdf(pdf, page2Canvas, jpegQuality);
 
   return pdf;
 }
@@ -49,57 +82,84 @@ function extractRawPdfBase64(pdf: jsPDF): string {
   return commaIdx >= 0 ? dataUri.slice(commaIdx + 1) : dataUri;
 }
 
+async function waitForImagesLoaded(container: HTMLElement): Promise<void> {
+  const imgs = Array.from(container.querySelectorAll('img'));
+  await Promise.all(
+    imgs.map(async (img) => {
+      if (!img.complete) {
+        await new Promise<void>((resolve) => {
+          const timer = window.setTimeout(resolve, 4000);
+          const done = () => {
+            window.clearTimeout(timer);
+            resolve();
+          };
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+        });
+      }
+      if (typeof img.decode === 'function') {
+        await img.decode().catch(() => undefined);
+      }
+    })
+  );
+}
+
 async function captureSheetOffscreen(sourceEl: HTMLElement): Promise<HTMLCanvasElement> {
   const host = document.createElement('div');
   host.style.position = 'fixed';
   host.style.left = '-10000px';
   host.style.top = '0';
   host.style.width = `${A4_WIDTH_PX}px`;
+  host.style.minHeight = `${A4_HEIGHT_PX}px`;
   host.style.backgroundColor = '#ffffff';
+  host.style.transform = 'none';
   host.style.zIndex = '-1';
   host.style.pointerEvents = 'none';
 
   const clone = sourceEl.cloneNode(true) as HTMLElement;
-  clone.style.zoom = '1';
+  clone.style.setProperty('zoom', '1', 'important');
   clone.style.width = `${A4_WIDTH_PX}px`;
-  clone.style.minHeight = '1123px';
+  clone.style.minHeight = `${A4_HEIGHT_PX}px`;
+  clone.style.maxWidth = 'none';
+  clone.style.transform = 'none';
   clone.style.margin = '0';
   clone.style.boxShadow = 'none';
+  clone.style.backgroundColor = '#ffffff';
 
   host.appendChild(clone);
   document.body.appendChild(host);
 
   try {
-    const imgs = Array.from(clone.querySelectorAll('img'));
-    await Promise.all(
-      imgs.map(async (img) => {
-        if (!img.complete) {
-          await new Promise<void>((resolve) => {
-            img.addEventListener('load', () => resolve(), { once: true });
-            img.addEventListener('error', () => resolve(), { once: true });
-          });
-        }
-        if (typeof img.decode === 'function') {
-          await img.decode().catch(() => undefined);
-        }
-      })
-    );
+    await waitForImagesLoaded(clone);
+
+    const captureScale = Math.min(Math.max(window.devicePixelRatio || 2, 2), 2.5);
 
     return await html2canvas(clone, {
-      scale: 2,
+      scale: captureScale,
       useCORS: true,
+      allowTaint: false,
       backgroundColor: '#ffffff',
       logging: false,
       width: A4_WIDTH_PX,
       windowWidth: A4_WIDTH_PX,
-      onclone: (clonedDoc) => {
+      scrollX: 0,
+      scrollY: 0,
+      onclone: (clonedDoc, clonedNode) => {
         clonedDoc.documentElement.style.backgroundColor = '#ffffff';
         clonedDoc.body.style.backgroundColor = '#ffffff';
         clonedDoc.body.style.color = '#0f172a';
+        if (clonedNode instanceof HTMLElement) {
+          clonedNode.style.setProperty('zoom', '1', 'important');
+          clonedNode.style.transform = 'none';
+          clonedNode.style.width = `${A4_WIDTH_PX}px`;
+          clonedNode.style.minHeight = `${A4_HEIGHT_PX}px`;
+        }
       },
     });
   } finally {
-    document.body.removeChild(host);
+    if (host.parentNode) {
+      host.parentNode.removeChild(host);
+    }
   }
 }
 
@@ -118,7 +178,7 @@ export async function generateCadetA4Pdf(cadetNo: string): Promise<GeneratedPdfR
   const page1Canvas = await captureSheetOffscreen(page1El);
   const page2Canvas = await captureSheetOffscreen(page2El);
 
-  const qualitySteps = [0.85, 0.74, 0.62, 0.5];
+  const qualitySteps = [0.95, 0.9, 0.82, 0.72];
   let chosenPdf: jsPDF | null = null;
   let chosenBase64 = '';
 

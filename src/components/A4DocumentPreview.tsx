@@ -189,7 +189,7 @@ export function A4DocumentPreview({
           <article
             aria-label="A4 Page 1: Cadet Information Form"
             data-testid="a4-page-1"
-            className="a4-sheet a4-page-break flex flex-col justify-between bg-[#FFFFFF] p-8 text-[#0F172A]"
+            className="a4-sheet a4-page-break shrink-0 flex flex-col justify-between bg-[#FFFFFF] p-8 text-[#0F172A]"
           >
             <div>
               {/* Top Official Header + Top-Right Passport Photo */}
@@ -212,16 +212,28 @@ export function A4DocumentPreview({
                   </div>
                 </div>
 
-                {/* Top-right Cadet Passport Photo */}
+                {/* Top-right Cadet Passport Photo (explicit proportional sizing for crisp html2canvas capture) */}
                 <div className="shrink-0">
-                  <div className="flex h-[132px] w-[104px] flex-col items-center justify-center overflow-hidden border border-[#94A3B8] bg-[#F8FAFC]">
-                    {formData.cadetPhoto ? (
-                      <img
-                        src={formData.cadetPhoto.dataUrl}
-                        alt="Cadet Passport Photo"
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
+                  <div className="relative flex h-[132px] w-[104px] items-center justify-center overflow-hidden border border-[#94A3B8] bg-[#F8FAFC]">
+                    {formData.cadetPhoto ? (() => {
+                      const boxW = 104;
+                      const boxH = 132;
+                      const natW = formData.cadetPhoto.width || boxW;
+                      const natH = formData.cadetPhoto.height || boxH;
+                      const scale = Math.max(boxW / natW, boxH / natH);
+                      const imgW = Math.round(natW * scale);
+                      const imgH = Math.round(natH * scale);
+                      return (
+                        <img
+                          src={formData.cadetPhoto.dataUrl}
+                          alt="Cadet Passport Photo"
+                          width={imgW}
+                          height={imgH}
+                          className="max-w-none shrink-0"
+                          style={{ width: `${imgW}px`, height: `${imgH}px` }}
+                        />
+                      );
+                    })() : (
                       <div className="px-2 text-center text-[10px] leading-tight text-[#94A3B8]">
                         <p className="font-semibold">Passport Photo</p>
                         <p className="mt-1">পাসপোর্ট ছবি</p>
@@ -307,7 +319,7 @@ export function A4DocumentPreview({
           <article
             aria-label="A4 Page 2: Birth Certificate or NID Attachment"
             data-testid="a4-page-2"
-            className="a4-sheet flex flex-col justify-between bg-[#FFFFFF] p-8 text-[#0F172A]"
+            className="a4-sheet shrink-0 flex flex-col justify-between bg-[#FFFFFF] p-8 text-[#0F172A]"
           >
             <div>
               {/* Page 2 Header */}
@@ -338,13 +350,25 @@ export function A4DocumentPreview({
 
               {/* Centered Scaled Document Image Frame */}
               <div className="mt-8 flex min-h-[760px] items-center justify-center rounded border border-dashed border-[#CBD5E1] bg-[#F8FAFC] p-6">
-                {formData.nidPhoto ? (
-                  <img
-                    src={formData.nidPhoto.dataUrl}
-                    alt="Birth Certificate or NID Photocopy"
-                    className="max-h-[710px] w-auto max-w-full object-contain"
-                  />
-                ) : (
+                {formData.nidPhoto ? (() => {
+                  const maxW = 680;
+                  const maxH = 710;
+                  const natW = formData.nidPhoto.width || maxW;
+                  const natH = formData.nidPhoto.height || maxH;
+                  const scale = Math.min(maxW / natW, maxH / natH);
+                  const imgW = Math.round(natW * scale);
+                  const imgH = Math.round(natH * scale);
+                  return (
+                    <img
+                      src={formData.nidPhoto.dataUrl}
+                      alt="Birth Certificate or NID Photocopy"
+                      width={imgW}
+                      height={imgH}
+                      className="shrink-0"
+                      style={{ width: `${imgW}px`, height: `${imgH}px` }}
+                    />
+                  );
+                })() : (
                   <div className="text-center text-sm text-[#94A3B8]">
                     <p className="font-semibold text-[#64748B]">
                       এখানে জন্মনিবন্ধন অথবা এনআইডি-এর ছবি প্রদর্শিত হবে
