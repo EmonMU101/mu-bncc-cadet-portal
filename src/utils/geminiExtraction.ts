@@ -6,13 +6,14 @@ const GEMINI_ENDPOINT_BASE =
 const EXTRACTION_PROMPT =
   'Inspect this Bangladesh National ID (NID) card or Birth Certificate image carefully. ' +
   'Return ONLY a valid JSON object with these exact keys: ' +
-  'nameBn, nameEn, fatherNameBn, fatherNameEn, motherNameBn, motherNameEn, presentAddressBn, documentType. ' +
+  'nameBn, nameEn, fatherNameBn, fatherNameEn, motherNameBn, motherNameEn, presentAddressBn, permanentAddressBn, documentType. ' +
   'Extract AND accurately transliterate BOTH Bengali (বাংলা) and English versions of: ' +
   '1) Cadet/Person Full Name (nameBn and nameEn), ' +
   "2) Father's Name (fatherNameBn and fatherNameEn), " +
   "3) Mother's Name (motherNameBn and motherNameEn), " +
-  '4) Present/Permanent Address if visible in Bengali (presentAddressBn), ' +
-  '5) documentType ("NID", "Birth Certificate", or "Unknown"). ' +
+  '4) Present Address if visible in Bengali (presentAddressBn), ' +
+  '5) Permanent Address if visible in Bengali (permanentAddressBn), ' +
+  '6) documentType ("NID", "Birth Certificate", or "Unknown"). ' +
   'If the document prints only one language (e.g., only Bengali or only English) for a detected name field, ' +
   'extract it accurately and provide its natural standard transliteration in the other language. ' +
   'Return empty string "" for any field that is not visible or legible in the document. Do not invent missing fields.';
@@ -69,6 +70,7 @@ export function parseGeminiDocumentJson(rawText: string): ExtractedDocumentData 
     motherNameBn: pickString('motherNameBn'),
     motherNameEn: pickString('motherNameEn'),
     presentAddressBn: pickString('presentAddressBn'),
+    permanentAddressBn: pickString('permanentAddressBn'),
     documentType: pickString('documentType') || 'Unknown',
   };
 }

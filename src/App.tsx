@@ -98,12 +98,36 @@ export default function App() {
     field: K,
     value: CadetFormData[K]
   ) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    setErrors((prev) => {
-      if (!prev[field]) return prev;
-      const next = { ...prev };
-      delete next[field];
+    setFormData((prev) => {
+      const next: CadetFormData = { ...prev, [field]: value };
+      if (field === 'sameAsPresentAddress') {
+        if (value === true) {
+          next.permanentAddressBn = prev.presentAddressBn;
+        }
+      } else if (field === 'presentAddressBn' && prev.sameAsPresentAddress) {
+        next.permanentAddressBn = String(value);
+      } else if (field === 'permanentAddressBn' && prev.sameAsPresentAddress) {
+        next.sameAsPresentAddress = false;
+      }
       return next;
+    });
+
+    setErrors((prev) => {
+      const next = { ...prev };
+      let changed = false;
+      if (next[field]) {
+        delete next[field];
+        changed = true;
+      }
+      if (
+        ((field === 'sameAsPresentAddress' && value === true && formData.presentAddressBn.trim()) ||
+          (field === 'presentAddressBn' && formData.sameAsPresentAddress && String(value).trim())) &&
+        next.permanentAddressBn
+      ) {
+        delete next.permanentAddressBn;
+        changed = true;
+      }
+      return changed ? next : prev;
     });
   };
 
@@ -119,6 +143,10 @@ export default function App() {
       presentAddressBn: extracted.presentAddressBn
         ? extracted.presentAddressBn
         : prev.presentAddressBn,
+      permanentAddressBn: extracted.permanentAddressBn
+        ? extracted.permanentAddressBn
+        : prev.permanentAddressBn,
+      sameAsPresentAddress: extracted.permanentAddressBn ? false : prev.sameAsPresentAddress,
     }));
 
     setErrors((prev) => {
@@ -130,6 +158,7 @@ export default function App() {
       if (extracted.motherNameBn) delete next.motherNameBn;
       if (extracted.motherNameEn) delete next.motherNameEn;
       if (extracted.presentAddressBn) delete next.presentAddressBn;
+      if (extracted.permanentAddressBn) delete next.permanentAddressBn;
       return next;
     });
   };

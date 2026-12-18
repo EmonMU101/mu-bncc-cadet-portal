@@ -16,7 +16,7 @@ test('stripMarkdownJsonFence strips ```json and generic ``` fences cleanly', () 
 
 test('parseGeminiDocumentJson parses fenced JSON and normalizes fields', () => {
   const result = parseGeminiDocumentJson(
-    '```json\n{"nameBn":" রাহাদ ","nameEn":" Rahad ","fatherNameBn":" পিতা ","fatherNameEn":" Father ","motherNameBn":" মাতা ","motherNameEn":" Mother ","presentAddressBn":" সিলেট ","documentType":"NID"}\n```'
+    '```json\n{"nameBn":" রাহাদ ","nameEn":" Rahad ","fatherNameBn":" পিতা ","fatherNameEn":" Father ","motherNameBn":" মাতা ","motherNameEn":" Mother ","presentAddressBn":" সিলেট ","permanentAddressBn":" গোলাপগঞ্জ, সিলেট ","documentType":"NID"}\n```'
   );
   assert.deepEqual(result, {
     nameBn: 'রাহাদ',
@@ -26,6 +26,7 @@ test('parseGeminiDocumentJson parses fenced JSON and normalizes fields', () => {
     motherNameBn: 'মাতা',
     motherNameEn: 'Mother',
     presentAddressBn: 'সিলেট',
+    permanentAddressBn: 'গোলাপগঞ্জ, সিলেট',
     documentType: 'NID',
   });
 });
@@ -92,7 +93,7 @@ test('extractDocumentWithGemini calls Gemini 3.5 Flash-Lite endpoint directly an
             content: {
               parts: [
                 {
-                  text: '```json\n{"nameBn":"ইমন","nameEn":"Emon","fatherNameBn":"","fatherNameEn":"","motherNameBn":"","motherNameEn":"","presentAddressBn":"সিলেট","documentType":"NID"}\n```',
+                  text: '```json\n{"nameBn":"ইমন","nameEn":"Emon","fatherNameBn":"","fatherNameEn":"","motherNameBn":"","motherNameEn":"","presentAddressBn":"সিলেট","permanentAddressBn":"গোলাপগঞ্জ, সিলেট","documentType":"NID"}\n```',
                 },
               ],
             },
@@ -120,4 +121,5 @@ test('extractDocumentWithGemini calls Gemini 3.5 Flash-Lite endpoint directly an
   assert.equal(data.nameBn, 'ইমন');
   assert.equal(data.nameEn, 'Emon');
   assert.equal(data.presentAddressBn, 'সিলেট');
+  assert.equal(data.permanentAddressBn, 'গোলাপগঞ্জ, সিলেট');
 });

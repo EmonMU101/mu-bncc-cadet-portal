@@ -29,6 +29,7 @@ function makeValidForm(overrides: Partial<CadetFormData> = {}): CadetFormData {
     rank: 'ক্যাডেট (Cadet)',
     email: 'rafiqul@example.com',
     presentAddressBn: 'জিন্দাবাজার, সিলেট-৩১০০',
+    permanentAddressBn: 'গোলাপগঞ্জ, সিলেট-৩১৬০',
     sscReg: '1712345678',
     hscReg: '1912345678',
     fatherNameBn: 'মোঃ শফিকুল ইসলাম',
@@ -52,6 +53,7 @@ test('validateCadetForm reports all missing required dual-language fields on emp
   assert.ok(errors.rank);
   assert.ok(errors.email);
   assert.ok(errors.presentAddressBn);
+  assert.ok(errors.permanentAddressBn);
   assert.ok(errors.sscReg);
   assert.ok(errors.hscReg);
   assert.ok(errors.fatherNameBn);
@@ -119,15 +121,17 @@ test('buildSubmissionPayload includes all new keys plus pdfBase64 and excludes r
   assert.equal(payload.parentsPhone, '01711000000');
   assert.equal(payload.skillsBn, 'বিতর্ক ও ফুটবল');
   assert.equal(payload.workplaceAddressBn, 'জিন্দাবাজার, সিলেট');
+  assert.equal(payload.permanentAddressBn, 'গোলাপগঞ্জ, সিলেট-৩১৬০');
   assert.equal(payload.pdfBase64, 'JVBERi0xLjQK');
   assert.equal('presentAddressEn' in payload, false);
+  assert.equal('permanentAddressEn' in payload, false);
   assert.equal('skillsEn' in payload, false);
   assert.equal('workplaceAddressEn' in payload, false);
   assert.equal('cadetPhotoBase64' in payload, false);
   assert.equal('nidPhotoBase64' in payload, false);
 });
 
-test('calculateFormCompletion tracks all 17 required fields accurately', () => {
-  assert.deepEqual(calculateFormCompletion(INITIAL_CADET_FORM), { completed: 0, total: 17 });
-  assert.deepEqual(calculateFormCompletion(makeValidForm()), { completed: 17, total: 17 });
+test('calculateFormCompletion tracks all 18 required fields accurately', () => {
+  assert.deepEqual(calculateFormCompletion(INITIAL_CADET_FORM), { completed: 0, total: 18 });
+  assert.deepEqual(calculateFormCompletion(makeValidForm()), { completed: 18, total: 18 });
 });

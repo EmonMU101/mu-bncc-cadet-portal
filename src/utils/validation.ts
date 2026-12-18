@@ -25,6 +25,8 @@ export const INITIAL_CADET_FORM: CadetFormData = {
   rank: '',
   email: '',
   presentAddressBn: '',
+  sameAsPresentAddress: false,
+  permanentAddressBn: '',
   sscReg: '',
   hscReg: '',
   fatherNameBn: '',
@@ -75,6 +77,9 @@ export function validateCadetForm(data: CadetFormData): ValidationErrors {
   }
   if (!data.presentAddressBn.trim()) {
     errors.presentAddressBn = 'বর্তমান ঠিকানা আবশ্যক (Present address is required)';
+  }
+  if (!data.permanentAddressBn.trim()) {
+    errors.permanentAddressBn = 'স্থায়ী ঠিকানা আবশ্যক (Permanent address is required)';
   }
   if (!data.sscReg.trim()) {
     errors.sscReg = 'এসএসসি রেজিস্ট্রেশন নাম্বার আবশ্যক (SSC registration number is required)';
@@ -155,6 +160,7 @@ export function buildSubmissionPayload(
     hscReg: data.hscReg.trim(),
     email: data.email.trim(),
     presentAddressBn: data.presentAddressBn.trim(),
+    permanentAddressBn: data.permanentAddressBn.trim(),
     skillsBn: data.skillsBn.trim() || 'উল্লিখিত নয়',
     annualIncome: data.annualIncome.trim() || 'উল্লিখিত নয়',
     workplaceAddressBn: data.workplaceAddressBn.trim() || 'উল্লিখিত নয়',
@@ -175,6 +181,7 @@ export function calculateFormCompletion(data: CadetFormData): { completed: numbe
     Boolean(data.rank.trim()),
     Boolean(data.email.trim() && EMAIL_PATTERN.test(data.email.trim())),
     Boolean(data.presentAddressBn.trim()),
+    Boolean(data.permanentAddressBn.trim()),
     Boolean(data.sscReg.trim()),
     Boolean(data.hscReg.trim()),
     Boolean(data.fatherNameBn.trim()),

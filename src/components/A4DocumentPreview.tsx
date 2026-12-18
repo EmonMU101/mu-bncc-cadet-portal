@@ -68,73 +68,79 @@ export function A4DocumentPreview({
     },
     {
       num: '০৭',
+      labelBn: 'স্থায়ী ঠিকানা',
+      labelEn: 'Permanent Address',
+      singleValue: formData.permanentAddressBn.trim() || '—',
+    },
+    {
+      num: '০৮',
       labelBn: 'এসএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'SSC Registration No.',
       singleValue: formData.sscReg.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '০৮',
+      num: '০৯',
       labelBn: 'এইচএসসি রেজিস্ট্রেশন নাম্বার',
       labelEn: 'HSC Registration No.',
       singleValue: formData.hscReg.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '০৯',
+      num: '১০',
       labelBn: 'পিতার নাম',
       labelEn: "Father's Name",
       valueBn: formData.fatherNameBn.trim() || '—',
       valueEn: formData.fatherNameEn.trim() || '—',
     },
     {
-      num: '১০',
+      num: '১১',
       labelBn: 'মাতার নাম',
       labelEn: "Mother's Name",
       valueBn: formData.motherNameBn.trim() || '—',
       valueEn: formData.motherNameEn.trim() || '—',
     },
     {
-      num: '১১',
+      num: '১২',
       labelBn: 'পিতামাতার মোবাইল নাম্বার',
       labelEn: "Parents' Mobile",
       singleValue: formData.parentsPhone.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১২',
+      num: '১৩',
       labelBn: 'পিতামাতার বার্ষিক আয়',
       labelEn: 'Estimated Annual Income',
       singleValue: formData.annualIncome.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১৩',
+      num: '১৪',
       labelBn: 'পিতামাতার কর্মস্থলের ঠিকানা',
       labelEn: "Parents' Workplace Address",
       singleValue: formData.workplaceAddressBn.trim() || '—',
     },
     {
-      num: '১৪',
+      num: '১৫',
       labelBn: 'ভাই ও বোনের সংখ্যা',
       labelEn: 'Brothers & Sisters',
       singleValue: formData.siblings.trim() || '—',
       isNumeric: true,
     },
     {
-      num: '১৫',
+      num: '১৬',
       labelBn: 'বিশেষ দক্ষতা বা অর্জন',
       labelEn: 'Special Skills / Achievements',
       singleValue: formData.skillsBn.trim() || '—',
     },
     {
-      num: '১৬',
+      num: '১৭',
       labelBn: 'চাকরি হতে বহিষ্কৃত/পদত্যাগ',
       labelEn: 'Dismissed / Resigned History',
       singleValue: formatJobHistory(formData),
     },
     {
-      num: '১৭',
+      num: '১৮',
       labelBn: 'দীর্ঘস্থায়ী রোগের তথ্য',
       labelEn: 'Chronic Diseases / Medical',
       singleValue: formatMedicalHistory(formData),
@@ -225,9 +231,9 @@ export function A4DocumentPreview({
                 </div>
               </div>
 
-              {/* Formal 17-Row Bilingual Data Table */}
-              <div className="mt-4">
-                <table className="w-full border-collapse border border-[#CBD5E1] text-left text-[11.5px]">
+              {/* Formal 18-Row Bilingual Data Table */}
+              <div className="mt-3.5">
+                <table className="w-full border-collapse border border-[#CBD5E1] text-left text-[11px]">
                   <thead>
                     <tr className="bg-[#1E293B] text-[#FFFFFF]">
                       <th className="w-11 border border-[#CBD5E1] px-2 py-1.5 text-center font-semibold">
@@ -247,10 +253,10 @@ export function A4DocumentPreview({
                         key={row.num}
                         className={idx % 2 === 1 ? 'bg-[#F8FAFC]' : 'bg-[#FFFFFF]'}
                       >
-                        <td className="border border-[#CBD5E1] px-2 py-1.5 text-center text-[12.5px] font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
+                        <td className="border border-[#CBD5E1] px-2 py-1 text-center text-[12px] font-bold text-[#0F172A] tabular-nums whitespace-nowrap">
                           {row.num}
                         </td>
-                        <td className="border border-[#CBD5E1] px-2.5 py-1.5 align-top">
+                        <td className="border border-[#CBD5E1] px-2.5 py-1 align-top">
                           <span className="font-semibold leading-tight text-[#1E293B]">
                             {row.labelBn}
                           </span>
@@ -258,12 +264,12 @@ export function A4DocumentPreview({
                             {row.labelEn}
                           </span>
                         </td>
-                        <td className="border border-[#CBD5E1] px-2.5 py-1.5 align-top text-[#0F172A] whitespace-pre-wrap break-words">
+                        <td className="border border-[#CBD5E1] px-2.5 py-1 align-top text-[#0F172A] whitespace-pre-wrap break-words">
                           {row.singleValue !== undefined ? (
                             <span
                               className={
                                 row.isNumeric
-                                  ? 'font-numeric text-[12.5px] text-[#0F172A]'
+                                  ? 'font-numeric text-[12px] text-[#0F172A]'
                                   : 'font-medium text-[#0F172A]'
                               }
                             >
@@ -274,7 +280,7 @@ export function A4DocumentPreview({
                               <div className="font-medium leading-snug text-[#0F172A]">
                                 {row.valueBn}
                               </div>
-                              <div className="text-[11px] leading-snug text-[#334155]">
+                              <div className="text-[10.5px] leading-snug text-[#334155]">
                                 {row.valueEn}
                               </div>
                             </div>

@@ -82,8 +82,9 @@ async function startServer() {
               '1) Cadet/Person Full Name (nameBn and nameEn), ' +
               '2) Father\'s Name (fatherNameBn and fatherNameEn), ' +
               '3) Mother\'s Name (motherNameBn and motherNameEn), ' +
-              '4) Present/Permanent Address if visible in Bengali (presentAddressBn). ' +
-              'If the document prints only one language (e.g., only Bengali or only English) for a detected field, ' +
+              '4) Present Address if visible in Bengali (presentAddressBn), ' +
+              '5) Permanent Address if visible in Bengali (permanentAddressBn). ' +
+              'If the document prints only one language (e.g., only Bengali or only English) for a detected name field, ' +
               'extract it accurately and provide its natural standard transliteration in the other language. ' +
               'Return empty string "" for any field that is not visible or legible in the document. Do not invent missing fields.',
           },
@@ -122,7 +123,11 @@ async function startServer() {
               },
               presentAddressBn: {
                 type: 'string',
-                description: 'Address in Bengali script if visible, or empty string.',
+                description: 'Present address in Bengali script if visible, or empty string.',
+              },
+              permanentAddressBn: {
+                type: 'string',
+                description: 'Permanent address in Bengali script if visible, or empty string.',
               },
               documentType: {
                 type: 'string',
@@ -137,6 +142,7 @@ async function startServer() {
               'motherNameBn',
               'motherNameEn',
               'presentAddressBn',
+              'permanentAddressBn',
               'documentType',
             ],
           },
@@ -159,6 +165,7 @@ async function startServer() {
         motherNameBn?: string;
         motherNameEn?: string;
         presentAddressBn?: string;
+        permanentAddressBn?: string;
         documentType?: string;
       };
 
@@ -170,6 +177,7 @@ async function startServer() {
         motherNameBn: (parsed.motherNameBn || '').trim(),
         motherNameEn: (parsed.motherNameEn || '').trim(),
         presentAddressBn: (parsed.presentAddressBn || '').trim(),
+        permanentAddressBn: (parsed.permanentAddressBn || '').trim(),
         documentType: (parsed.documentType || 'Unknown').trim(),
       });
     } catch (err) {

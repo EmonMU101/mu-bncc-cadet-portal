@@ -114,7 +114,8 @@ export function CadetForm({
       if (result.nameBn || result.nameEn) detectedFields.push('নাম (বাংলা ও ইংরেজি)');
       if (result.fatherNameBn || result.fatherNameEn) detectedFields.push('পিতার নাম');
       if (result.motherNameBn || result.motherNameEn) detectedFields.push('মাতার নাম');
-      if (result.presentAddressBn) detectedFields.push('ঠিকানা');
+      if (result.presentAddressBn) detectedFields.push('বর্তমান ঠিকানা');
+      if (result.permanentAddressBn) detectedFields.push('স্থায়ী ঠিকানা');
 
       if (detectedFields.length === 0) {
         setAiStatusMessage({
@@ -201,7 +202,7 @@ export function CadetForm({
                 required
                 value={formData.nameEn}
                 onChange={(e) => onFieldChange('nameEn', e.target.value)}
-                placeholder="Rahad Ahmed Emon"
+                placeholder="Use Capital Letters"
                 className={`${inputBaseClass} ${getFieldBorderClass('nameEn')}`}
                 aria-invalid={Boolean(errors.nameEn)}
               />
@@ -252,7 +253,7 @@ export function CadetForm({
                 required
                 value={formData.nicknameEn}
                 onChange={(e) => onFieldChange('nicknameEn', e.target.value)}
-                placeholder="Emon"
+                placeholder="Use Capital Letters"
                 className={`${inputBaseClass} ${getFieldBorderClass('nicknameEn')}`}
                 aria-invalid={Boolean(errors.nicknameEn)}
               />
@@ -276,7 +277,7 @@ export function CadetForm({
                 required
                 value={formData.cadetNo}
                 onChange={(e) => onFieldChange('cadetNo', e.target.value)}
-                placeholder="25071762"
+                placeholder="২৫০৭১৭৬২"
                 className={`${numericInputClass} ${getFieldBorderClass('cadetNo')}`}
                 aria-invalid={Boolean(errors.cadetNo)}
               />
@@ -364,11 +365,56 @@ export function CadetForm({
             )}
           </div>
 
+          {/* Same as Present Address checkbox */}
+          <div className="pt-1">
+            <label className="inline-flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-200 dark:hover:bg-slate-800">
+              <input
+                id="sameAsPresentAddress"
+                name="sameAsPresentAddress"
+                type="checkbox"
+                checked={formData.sameAsPresentAddress}
+                onChange={(e) => onFieldChange('sameAsPresentAddress', e.target.checked)}
+                className="h-4 w-4 rounded accent-red-700"
+              />
+              <span>বর্তমান ঠিকানা ও স্থায়ী ঠিকানা একই (Same as Present Address)</span>
+            </label>
+          </div>
+
+          {/* Permanent Address (Single full-width field) */}
+          <div>
+            <label
+              htmlFor="permanentAddressBn"
+              className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
+            >
+              ৭. স্থায়ী ঠিকানা{' '}
+              <span className="font-normal text-slate-500 dark:text-slate-400">
+                (Permanent Address)
+              </span>{' '}
+              <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="permanentAddressBn"
+              name="permanentAddressBn"
+              rows={2}
+              required
+              value={formData.permanentAddressBn}
+              onChange={(e) => onFieldChange('permanentAddressBn', e.target.value)}
+              placeholder="গ্রাম/বাসা, ডাকঘর, উপজেলা/থানা, জেলা (বাংলা বা ইংরেজিতে লিখুন)"
+              className={`${inputBaseClass} ${getFieldBorderClass('permanentAddressBn')}`}
+              aria-invalid={Boolean(errors.permanentAddressBn)}
+            />
+            {errors.permanentAddressBn && (
+              <p className="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400">
+                {errors.permanentAddressBn}
+              </p>
+            )}
+          </div>
+
           {/* SSC + HSC Registration Numbers (Monospace) */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col">
               <label htmlFor="sscReg" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                ৭. এসএসসি রেজিস্ট্রেশন নাম্বার{' '}
+                ৮. এসএসসি রেজিস্ট্রেশন নাম্বার{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(SSC Reg. No.)</span>{' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
@@ -380,7 +426,7 @@ export function CadetForm({
                 required
                 value={formData.sscReg}
                 onChange={(e) => onFieldChange('sscReg', e.target.value)}
-                placeholder="1712345678"
+                placeholder="১২৩৪৫৬৭৮৯"
                 className={`${numericInputClass} ${getFieldBorderClass('sscReg')}`}
                 aria-invalid={Boolean(errors.sscReg)}
               />
@@ -391,7 +437,7 @@ export function CadetForm({
 
             <div className="flex flex-col">
               <label htmlFor="hscReg" className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-                ৮. এইচএসসি রেজিস্ট্রেশন নাম্বার{' '}
+                ৯. এইচএসসি রেজিস্ট্রেশন নাম্বার{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(HSC Reg. No.)</span>{' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
@@ -403,7 +449,7 @@ export function CadetForm({
                 required
                 value={formData.hscReg}
                 onChange={(e) => onFieldChange('hscReg', e.target.value)}
-                placeholder="1912345678"
+                placeholder="১২৩৪৫৬৭৮৯"
                 className={`${numericInputClass} ${getFieldBorderClass('hscReg')}`}
                 aria-invalid={Boolean(errors.hscReg)}
               />
@@ -437,7 +483,7 @@ export function CadetForm({
                 htmlFor="fatherNameBn"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ৯. পিতার নাম (বাংলায়){' '}
+                ১০. পিতার নাম (বাংলায়){' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <input
@@ -447,7 +493,7 @@ export function CadetForm({
                 required
                 value={formData.fatherNameBn}
                 onChange={(e) => onFieldChange('fatherNameBn', e.target.value)}
-                placeholder="উদাহরণ: মোঃ শফিকুল ইসলাম"
+                placeholder="বাংলায় বাবার নাম"
                 className={`${inputBaseClass} ${getFieldBorderClass('fatherNameBn')}`}
                 aria-invalid={Boolean(errors.fatherNameBn)}
               />
@@ -471,7 +517,7 @@ export function CadetForm({
                 required
                 value={formData.fatherNameEn}
                 onChange={(e) => onFieldChange('fatherNameEn', e.target.value)}
-                placeholder="Example: Md. Shafiqul Islam"
+                placeholder="Use Capital Letters"
                 className={`${inputBaseClass} ${getFieldBorderClass('fatherNameEn')}`}
                 aria-invalid={Boolean(errors.fatherNameEn)}
               />
@@ -488,7 +534,7 @@ export function CadetForm({
                 htmlFor="motherNameBn"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১০. মাতার নাম (বাংলায়){' '}
+                ১১. মাতার নাম (বাংলায়){' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
               <input
@@ -498,7 +544,7 @@ export function CadetForm({
                 required
                 value={formData.motherNameBn}
                 onChange={(e) => onFieldChange('motherNameBn', e.target.value)}
-                placeholder="উদাহরণ: রহিমা বেগম"
+                placeholder="বাংলায় মায়ের নাম লিখুন"
                 className={`${inputBaseClass} ${getFieldBorderClass('motherNameBn')}`}
                 aria-invalid={Boolean(errors.motherNameBn)}
               />
@@ -522,7 +568,7 @@ export function CadetForm({
                 required
                 value={formData.motherNameEn}
                 onChange={(e) => onFieldChange('motherNameEn', e.target.value)}
-                placeholder="Example: Rahima Begum"
+                placeholder="Use Capital Letters"
                 className={`${inputBaseClass} ${getFieldBorderClass('motherNameEn')}`}
                 aria-invalid={Boolean(errors.motherNameEn)}
               />
@@ -539,7 +585,7 @@ export function CadetForm({
                 htmlFor="parentsPhone"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১১. পিতামাতার মোবাইল নাম্বার{' '}
+                ১২. পিতামাতার মোবাইল নাম্বার{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(Parents&apos; Mobile)</span>{' '}
                 <span className="text-red-700 dark:text-red-400" aria-hidden="true">*</span>
               </label>
@@ -551,7 +597,7 @@ export function CadetForm({
                 required
                 value={formData.parentsPhone}
                 onChange={(e) => onFieldChange('parentsPhone', e.target.value)}
-                placeholder="01711000000"
+                placeholder="০১৮২৬০৯০৯২৮"
                 className={`${numericInputClass} ${getFieldBorderClass('parentsPhone')}`}
                 aria-invalid={Boolean(errors.parentsPhone)}
               />
@@ -565,7 +611,7 @@ export function CadetForm({
                 htmlFor="annualIncome"
                 className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১২. পিতামাতার বার্ষিক আনুমানিক আয়{' '}
+                ১৩. পিতামাতার বার্ষিক আনুমানিক আয়{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">(Annual Income)</span>
               </label>
               <input
@@ -575,7 +621,7 @@ export function CadetForm({
                 inputMode="numeric"
                 value={formData.annualIncome}
                 onChange={(e) => onFieldChange('annualIncome', e.target.value)}
-                placeholder="360000 BDT"
+                placeholder="৩০০০০ টাকা"
                 className={`${numericInputClass} border-slate-300 dark:border-slate-700`}
               />
             </div>
@@ -587,7 +633,7 @@ export function CadetForm({
               htmlFor="workplaceAddressBn"
               className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ১৩. পিতামাতার কর্মস্থলের বিস্তারিত ঠিকানা{' '}
+              ১৪. পিতামাতার কর্মস্থলের বিস্তারিত ঠিকানা{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Parents&apos; Workplace Detailed Address)
               </span>
@@ -598,7 +644,7 @@ export function CadetForm({
               rows={2}
               value={formData.workplaceAddressBn}
               onChange={(e) => onFieldChange('workplaceAddressBn', e.target.value)}
-              placeholder="প্রতিষ্ঠানের নাম, পদবি ও সম্পূর্ণ ঠিকানা (বাংলা বা ইংরেজিতে লিখুন)"
+              placeholder="প্রতিষ্ঠানের নাম, পদবি ও সম্পূর্ণ ঠিকানা (বাংলায় লিখুন)"
               className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
             />
           </div>
@@ -609,7 +655,7 @@ export function CadetForm({
               htmlFor="siblings"
               className="mb-1.5 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ১৪. ভাই ও বোনের সংখ্যা{' '}
+              ১৫. ভাই ও বোনের সংখ্যা{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">(Brothers &amp; Sisters)</span>
             </label>
             <input
@@ -618,7 +664,7 @@ export function CadetForm({
               type="text"
               value={formData.siblings}
               onChange={(e) => onFieldChange('siblings', e.target.value)}
-              placeholder="02 (1 Brother, 1 Sister)"
+              placeholder="০২ (১ ভাই, ১ বোন)"
               className={`${numericInputClass} border-slate-300 dark:border-slate-700`}
             />
           </div>
@@ -646,13 +692,13 @@ export function CadetForm({
               htmlFor="skillsBn"
               className="mb-1 block text-sm font-semibold text-slate-800 dark:text-slate-200"
             >
-              ১৫. বিশেষ দক্ষতা বা অর্জন{' '}
+              ১৬. বিশেষ দক্ষতা বা অর্জন{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Special Skills / Achievements)
               </span>
             </label>
             <p className="mb-1.5 text-xs text-slate-500 dark:text-slate-400">
-              খেলাধুলা, বিতর্ক, আইটি, সংগীত বা অন্যান্য — বাংলা বা ইংরেজিতে লিখুন
+              খেলাধুলা, বিতর্ক, আইটি, সংগীত বা অন্যান্য — বাংলায় লিখুন
             </p>
             <textarea
               id="skillsBn"
@@ -660,14 +706,14 @@ export function CadetForm({
               rows={2}
               value={formData.skillsBn}
               onChange={(e) => onFieldChange('skillsBn', e.target.value)}
-              placeholder="খেলাধুলা, বিতর্ক, আইটি, সংগীত বা অন্যান্য — বাংলা বা ইংরেজিতে লিখুন"
+              placeholder="খেলাধুলা, বিতর্ক, আইটি, সংগীত বা অন্যান্য — বাংলায় লিখুন"
               className={`${inputBaseClass} border-slate-300 dark:border-slate-700`}
             />
           </div>
 
           <fieldset className="border-t border-slate-200/80 pt-5 dark:border-slate-800">
             <legend className="mb-2.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-              ১৬. কোনো সরকারি/বেসরকারি চাকরি হতে বহিষ্কৃত, পদত্যাগ বা বরখাস্ত হয়েছেন কিনা?{' '}
+              ১৭. কোনো সরকারি/বেসরকারি চাকরি হতে বহিষ্কৃত, পদত্যাগ বা বরখাস্ত হয়েছেন কিনা?{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">
                 (Dismissed / Resigned / Terminated from any govt or private job?)
               </span>
@@ -736,7 +782,7 @@ export function CadetForm({
 
           <fieldset className="border-t border-slate-200/80 pt-5 dark:border-slate-800">
             <legend className="mb-2.5 block text-sm font-semibold text-slate-800 dark:text-slate-200">
-              ১৭. দীর্ঘস্থায়ী কোনো রোগ আছে কিনা — হাঁপানি, ডায়াবেটিস, হৃদরোগ, উচ্চ রক্তচাপ, মৃগী রোগ ইত্যাদি{' '}
+              ১৮. দীর্ঘস্থায়ী কোনো রোগ আছে কিনা — হাঁপানি, ডায়াবেটিস, হৃদরোগ, উচ্চ রক্তচাপ, মৃগী রোগ ইত্যাদি{' '}
               <span className="font-normal text-slate-500 dark:text-slate-400">(Chronic Diseases)</span>
             </legend>
 
@@ -845,7 +891,7 @@ export function CadetForm({
                 htmlFor="cadetPhotoUpload"
                 className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১৮. ক্যাডেটের পাসপোর্ট সাইজ ছবি{' '}
+                ১৯. ক্যাডেটের পাসপোর্ট সাইজ ছবি{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">
                   (Cadet Passport Photo)
                 </span>{' '}
@@ -912,7 +958,6 @@ export function CadetForm({
                         className="inline-flex items-center gap-1 font-medium text-red-700 hover:underline dark:text-red-400"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                        <span>মুছুন</span>
                       </button>
                     </div>
                   )}
@@ -934,7 +979,7 @@ export function CadetForm({
                 htmlFor="nidPhotoUpload"
                 className="block text-sm font-semibold text-slate-800 dark:text-slate-200"
               >
-                ১৯. জন্মনিবন্ধন অথবা এনআইডি-এর ছবি{' '}
+                ২০. জন্মনিবন্ধন অথবা এনআইডি-এর ছবি{' '}
                 <span className="font-normal text-slate-500 dark:text-slate-400">
                   (Birth Certificate / NID)
                 </span>{' '}
@@ -1004,7 +1049,6 @@ export function CadetForm({
                         className="inline-flex items-center gap-1 font-medium text-red-700 hover:underline dark:text-red-400"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
-                        <span>মুছুন</span>
                       </button>
                     </div>
                   )}

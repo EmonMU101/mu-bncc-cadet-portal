@@ -18,6 +18,8 @@ export interface CadetFormData {
   rank: string;
   email: string;
   presentAddressBn: string;
+  sameAsPresentAddress: boolean;
+  permanentAddressBn: string;
   sscReg: string;
   hscReg: string;
 
@@ -54,6 +56,7 @@ export interface ExtractedDocumentData {
   motherNameBn?: string;
   motherNameEn?: string;
   presentAddressBn?: string;
+  permanentAddressBn?: string;
   documentType?: string;
 }
 
@@ -74,6 +77,7 @@ export interface SubmissionPayload {
   hscReg: string;
   email: string;
   presentAddressBn: string;
+  permanentAddressBn: string;
   skillsBn: string;
   annualIncome: string;
   workplaceAddressBn: string;
