@@ -18,6 +18,7 @@ import type {
 } from '../types/cadet';
 import { CADET_RANK_OPTIONS, CHRONIC_DISEASE_OPTIONS } from '../utils/validation';
 import { compressImageToBase64 } from '../utils/imageCompression';
+import { extractDocumentWithGemini } from '../utils/geminiExtraction';
 
 interface CadetFormProps {
   formData: CadetFormData;
@@ -102,20 +103,12 @@ export function CadetForm({
     setAiStatusMessage(null);
 
     try {
-      const response = await fetch('/api/extract-document', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          imageBase64: formData.nidPhoto.base64,
-          mimeType: formData.nidPhoto.mimeType,
-        }),
-      });
-
-      const result = (await response.json()) as ExtractedDocumentData & { error?: string };
-
-      if (!response.ok) {
-        throw new Error(result.error || 'AI তথ্য শনাক্ত করতে ব্যর্থ হয়েছে।');
-      }
+      const apiKey = import.meta.env.VITE_GEMINI_API_KEY as string | undefined;
+      const result = await extractDocumentWithGemini(
+        formData.nidPhoto.base64,
+        formData.nidPhoto.mimeType,
+        apiKey
+      );
 
       const detectedFields: string[] = [];
       if (result.nameBn || result.nameEn) detectedFields.push('নাম (বাংলা ও ইংরেজি)');

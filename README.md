@@ -9,7 +9,7 @@ Official Cadet Profile & Data Collection Portal for **Metropolitan University BN
 - **High-Legibility Typography & Theme:** Uses `Noto Sans Bengali`, `Plus Jakarta Sans`, `Rajdhani`, and tabular `JetBrains Mono` for crisp digit readability across IDs, registration numbers, and phone numbers, with Light/Dark theme persistence.
 - **2-Page A4 Preview & PDF Export:** Generates a print-ready 2-page A4 PDF (`Page 1`: Cadet Information Form with passport photo, `Page 2`: Birth Certificate / NID attachment) via `html2canvas` and `jsPDF`.
 - **Google Apps Script Submission & Gated Admin Settings:** Submits structured cadet data and base64 PDF directly to the platoon's Apps Script webhook. Admin webhook configuration stays hidden behind `?admin=bncc2026` or `Ctrl+Shift+A` (`Cmd+Shift+A` on macOS).
-- **Optional AI Document Auto-Fill:** When served with the Express backend (`server.ts`) and `GEMINI_API_KEY`, cadets can auto-extract names and address from an uploaded NID or Birth Certificate image via `/api/extract-document`.
+- **Optional AI Document Auto-Fill:** When configured with `VITE_GEMINI_API_KEY`, cadets can auto-extract names and address directly in the browser from an uploaded NID or Birth Certificate image using Gemini 2.5 Flash.
 
 ## Tech Stack
 
@@ -43,7 +43,8 @@ Copy `.env.example` to `.env.local` for local full-stack development (`.env` and
 
 | Variable | Purpose |
 | --- | --- |
-| `GEMINI_API_KEY` | Enables `/api/extract-document` AI auto-fill in `server.ts` |
+| `VITE_GEMINI_API_KEY` | Enables browser-side NID / Birth Certificate AI auto-fill (works on GitHub Pages) |
+| `GEMINI_API_KEY` | Server-side Gemini key for `server.ts` |
 | `APP_URL` | Public URL used by the server runtime when hosted |
 
 ## GitHub Pages Deployment
@@ -52,7 +53,5 @@ This repository is preconfigured for automated deployment to GitHub Pages under 
 
 1. Push this repository to the `main` branch of a GitHub repository named `mu-bncc-cadet-portal` (if you use a different repository name, update `base` in `vite.config.ts` to match `/<repo-name>/`).
 2. In GitHub, open **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-3. Optionally add `GEMINI_API_KEY` / `VITE_GEMINI_API_KEY` under **Settings → Secrets and variables → Actions**.
+3. Add `VITE_GEMINI_API_KEY` under **Settings → Secrets and variables → Actions** if you want AI auto-fill enabled on the static site.
 4. Every push to `main` (or manual run via the **Actions** tab) triggers `.github/workflows/deploy.yml` to build `./dist` and publish the portal.
-
-> **Note:** GitHub Pages hosts static client-side files only, so form entry, 2-page A4 PDF generation, and Google Apps Script submission work directly in the browser, while the server-side `/api/extract-document` endpoint requires running `server.ts` on a Node.js host.
